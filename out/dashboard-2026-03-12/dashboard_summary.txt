@@ -1,0 +1,56 @@
+============================================================
+  CANTON QA NETWORK — DASHBOARD SNAPSHOT
+  Data captured: 2026-03-12
+============================================================
+
+NETWORK OVERVIEW
+  Total validators:          631
+  Validators with balance:   450
+  Total CC in circulation:   2,172,025,145 tokens
+  Avg balance per validator: 4,826,723 tokens
+  Unique parties seen:       51
+  CC transfers scanned:      1,246 (first 30 pages)
+  Traffic purchases scanned: 30
+
+TOP 10 VALIDATORS BY BALANCE
+   1. DigitalAsset-Wallet-1                             343,730,271 CC
+   2. Global-Synchronizer-Foundation                    259,196,683 CC
+   3. Cumberland-2                                      140,603,787 CC
+   4. Cumberland-1                                      140,536,289 CC
+   5. Cumberland-GasStation-1                           118,920,875 CC
+   6. Tradeweb-Markets-1                                104,610,536 CC
+   7. Orb-1-LP-1                                        104,464,461 CC
+   8. Liberty-City-Ventures-1                           104,435,604 CC
+   9. circle-validator-1                                 99,011,355 CC
+  10. GSF-validator-1                                    40,390,163 CC
+
+TOP 5 CC SENDERS (transfers in first 30 pages)
+  1. Five-North-1                                     39 transfers (3.13%)
+  2. digitalasset-validator1-1                        39 transfers (3.13%)
+  3. digitalasset-splitwell-1                         39 transfers (3.13%)
+  4. Digital-Asset-2                                  39 transfers (3.13%)
+  5. Global-Synchronizer-Foundation                   39 transfers (3.13%)
+
+TOP 5 TRANSFER PROVIDERS (validators facilitating CC moves)
+  1. Five-North-1                                     39 transfers (3.13%)
+  2. digitalasset-validator1-1                        39 transfers (3.13%)
+  3. digitalasset-splitwell-1                         39 transfers (3.13%)
+  4. Digital-Asset-2                                  39 transfers (3.13%)
+  5. Global-Synchronizer-Foundation                   39 transfers (3.13%)
+
+TOP 5 TRAFFIC BUYERS (most app transaction volume)
+  1. GSF-validator-2                                   1 purchases (3.33%)
+  2. digitalasset-splitwell-1                          1 purchases (3.33%)
+  3. digitalasset-validator1-1                         1 purchases (3.33%)
+  4. DFNS-validator-1                                  1 purchases (3.33%)
+  5. dteamtech-validator-1                             1 purchases (3.33%)
+
+PARTY GROWTH BY MONTH
+  2025-10  +  51 new   total=51
+
+VALIDATORS WITH MOST MISSED ROUNDS (reliability risk)
+  opus28-validator-1                            missed=12724  reliability=15.5%
+  digitalasset-lucas-1                          missed= 5412  reliability=21.4%
+  ObsidianSystems-validator-1                   missed= 3980  reliability=77.9%
+  nodefortress-finance-1                        missed= 3792  reliability=82.5%
+  MPCH-KMSvalidator-1                           missed= 2987  reliability=60.3%

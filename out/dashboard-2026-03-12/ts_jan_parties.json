@@ -1,0 +1,11 @@
+{
+  "scanned_pages": 50,
+  "total_unique_parties": 201,
+  "buckets": [
+    {
+      "period": "2025-11",
+      "new_parties": 201,
+      "total_parties": 201
+    }
+  ]
+}

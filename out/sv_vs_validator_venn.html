@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canton Network — SV vs Regular Validator (Venn Diagram)</title>
+<style>
+  :root { --bg: #0f1117; --card: #1a1d27; --border: #2a2d3a; --text: #ffffff; --sub: #d4d4d8; --accent: #3b82f6; --green: #22c55e; --amber: #f59e0b; --sv: #8b5cf6; --rv: #06b6d4; --overlap: #22d3ee33; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .header h1 { font-size: 1.6rem; font-weight: 700; }
+  .date { color: var(--sub); font-size: 0.85rem; }
+  .badge { background: var(--sv); color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+
+  .venn-container { position: relative; width: 100%; max-width: 960px; margin: 0 auto 32px; aspect-ratio: 16/10; }
+  .venn-container svg { width: 100%; height: 100%; }
+
+  .legend { display: flex; gap: 32px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 50%; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; max-width: 960px; margin-left: auto; margin-right: auto; }
+  .card h3 { font-size: 1rem; margin-bottom: 12px; }
+  .card p, .card li { color: var(--sub); font-size: 0.82rem; line-height: 1.7; }
+  .card ul { padding-left: 20px; }
+  .card code { background: #2a2d3a; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; color: var(--green); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 960px; margin: 0 auto 24px; }
+  .col-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .col-card h4 { font-size: 0.9rem; margin-bottom: 8px; }
+  .col-card ul { padding-left: 18px; }
+  .col-card li { color: var(--sub); font-size: 0.78rem; line-height: 1.7; }
+  .tag-sv { color: var(--sv); font-weight: 600; }
+  .tag-rv { color: var(--rv); font-weight: 600; }
+  .tag-both { color: var(--amber); font-weight: 600; }
+  .tag-scan { color: var(--green); font-weight: 600; }
+
+  /* tooltip */
+  .item-group { cursor: default; }
+  .item-group:hover text { fill: #fff !important; }
+  .item-group:hover rect { opacity: 0.2 !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>SV Validator vs Regular Validator — Data Visibility</h1>
+    <span class="date">What the Canton Scan Tool can see through the SV's Scan API</span>
+  </div>
+  <span class="badge">RESEARCH</span>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background: var(--sv);"></div> SV-Only Data</div>
+  <div class="legend-item"><div class="legend-dot" style="background: var(--amber);"></div> Shared / Both See</div>
+  <div class="legend-item"><div class="legend-dot" style="background: var(--rv);"></div> Regular Validator-Only Data</div>
+  <div class="legend-item"><div class="legend-dot" style="background: #ef4444;"></div> Neither Sees (Private)</div>
+</div>
+
+<div class="venn-container">
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- SV circle -->
+  <circle cx="340" cy="300" r="230" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="2"/>
+  <!-- Regular Validator circle -->
+  <circle cx="620" cy="300" r="230" fill="rgba(6,182,212,0.12)" stroke="#06b6d4" stroke-width="2"/>
+
+  <!-- Labels -->
+  <text x="210" y="90" fill="#8b5cf6" font-size="18" font-weight="700" text-anchor="middle">SUPER VALIDATOR</text>
+  <text x="210" y="110" fill="#8b5cf6" font-size="12" font-weight="400" text-anchor="middle">(SV — runs Scan API)</text>
+  <text x="750" y="90" fill="#06b6d4" font-size="18" font-weight="700" text-anchor="middle">REGULAR VALIDATOR</text>
+  <text x="750" y="110" fill="#06b6d4" font-size="12" font-weight="400" text-anchor="middle">(Participant API only)</text>
+
+  <!-- PRIVATE box (outside both) -->
+  <rect x="730" y="490" width="220" height="90" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="840" y="515" fill="#ef4444" font-size="13" font-weight="700" text-anchor="middle">NEITHER SEES</text>
+  <text x="840" y="535" fill="#ef444499" font-size="11" text-anchor="middle">Private app contracts</text>
+  <text x="840" y="551" fill="#ef444499" font-size="11" text-anchor="middle">Tokenization deals (Hashnote, etc.)</text>
+  <text x="840" y="567" fill="#ef444499" font-size="11" text-anchor="middle">Bilateral smart contracts</text>
+
+  <!-- SV-ONLY items (left side) -->
+  <g class="item-group">
+    <rect x="140" y="155" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="172" fill="#c4b5fd" font-size="13" font-weight="600">DSO governance config</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="185" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="202" fill="#c4b5fd" font-size="13" font-weight="600">Amulet price votes</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="215" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="232" fill="#c4b5fd" font-size="13" font-weight="600">Sequencer membership</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="245" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="262" fill="#c4b5fd" font-size="13" font-weight="600">Mining round open/close</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="275" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="292" fill="#c4b5fd" font-size="13" font-weight="600">ALL validator licenses</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="305" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="322" fill="#c4b5fd" font-size="13" font-weight="600">ALL validator balances</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="335" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="352" fill="#c4b5fd" font-size="13" font-weight="600">Network-wide transfers</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="365" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="382" fill="#c4b5fd" font-size="13" font-weight="600">ALL bandwidth purchases</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="395" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="412" fill="#c4b5fd" font-size="13" font-weight="600">ANS directory (names)</text>
+  </g>
+  <g class="item-group">
+    <rect x="140" y="425" width="210" height="24" rx="4" fill="#8b5cf6" opacity="0.1"/>
+    <text x="148" y="442" fill="#c4b5fd" font-size="13" font-weight="600">Party growth (all parties)</text>
+  </g>
+
+  <!-- OVERLAP items (center) -->
+  <g class="item-group">
+    <rect x="400" y="195" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="212" fill="#fcd34d" font-size="13" font-weight="600">Own faucet coupons</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="225" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="242" fill="#fcd34d" font-size="13" font-weight="600">Own CC balance</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="255" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="272" fill="#fcd34d" font-size="13" font-weight="600">Own transfers</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="285" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="302" fill="#fcd34d" font-size="13" font-weight="600">Own traffic buys</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="315" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="332" fill="#fcd34d" font-size="13" font-weight="600">Own wallet events</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="345" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="362" fill="#fcd34d" font-size="13" font-weight="600">Holding fees rate</text>
+  </g>
+  <g class="item-group">
+    <rect x="400" y="375" width="160" height="24" rx="4" fill="#f59e0b" opacity="0.12"/>
+    <text x="408" y="392" fill="#fcd34d" font-size="13" font-weight="600">Round numbers</text>
+  </g>
+
+  <!-- REGULAR VALIDATOR-ONLY items (right side) -->
+  <g class="item-group">
+    <rect x="610" y="195" width="220" height="24" rx="4" fill="#06b6d4" opacity="0.1"/>
+    <text x="618" y="212" fill="#67e8f9" font-size="13" font-weight="600">Own private contracts</text>
+  </g>
+  <g class="item-group">
+    <rect x="610" y="225" width="220" height="24" rx="4" fill="#06b6d4" opacity="0.1"/>
+    <text x="618" y="242" fill="#67e8f9" font-size="13" font-weight="600">Bilateral deals (as party)</text>
+  </g>
+  <g class="item-group">
+    <rect x="610" y="255" width="220" height="24" rx="4" fill="#06b6d4" opacity="0.1"/>
+    <text x="618" y="272" fill="#67e8f9" font-size="13" font-weight="600">Client app transaction detail</text>
+  </g>
+  <g class="item-group">
+    <rect x="610" y="285" width="220" height="24" rx="4" fill="#06b6d4" opacity="0.1"/>
+    <text x="618" y="302" fill="#67e8f9" font-size="13" font-weight="600">Wallet API (full write access)</text>
+  </g>
+  <g class="item-group">
+    <rect x="610" y="315" width="220" height="24" rx="4" fill="#06b6d4" opacity="0.1"/>
+    <text x="618" y="332" fill="#67e8f9" font-size="13" font-weight="600">Own Participant API</text>
+  </g>
+
+  <!-- Scan tool callout -->
+  <rect x="10" y="500" width="320" height="80" rx="10" fill="rgba(34,197,94,0.08)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="170" y="525" fill="#22c55e" font-size="14" font-weight="700" text-anchor="middle">THIS SCAN TOOL</text>
+  <text x="170" y="545" fill="#22c55e99" font-size="11" text-anchor="middle">Connects to SV-1's Scan API via port-forward</text>
+  <text x="170" y="561" fill="#22c55e99" font-size="11" text-anchor="middle">Sees everything in the SV circle (left + center)</text>
+
+  <!-- Arrow from scan tool to SV circle -->
+  <line x1="250" y1="500" x2="280" y2="465" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<!-- Breakdown cards -->
+<div class="grid-3">
+  <div class="col-card">
+    <h4 class="tag-sv">SV-Only (via Scan API)</h4>
+    <p style="color: var(--sub); font-size: 0.75rem; margin-bottom: 8px;">Endpoints our tool uses that only SVs expose</p>
+    <ul>
+      <li><code>GET /v0/admin/validator/licenses</code> — all 932 validators</li>
+      <li><code>POST /v0/holdings/summary</code> — bulk balance for any party</li>
+      <li><code>POST /v2/updates</code> — full network event stream</li>
+      <li><code>GET /v0/dso-sequencers</code> — sequencer topology</li>
+      <li><code>GET /v0/dso</code> — DSO governance state</li>
+      <li><code>GET /v0/amulet-price-votes</code> — SV price votes</li>
+      <li><code>GET /v0/open-and-issuing-mining-rounds</code></li>
+      <li><code>GET /v0/ans-entries</code> — name service directory</li>
+    </ul>
+  </div>
+  <div class="col-card">
+    <h4 class="tag-both">Both See (Shared)</h4>
+    <p style="color: var(--sub); font-size: 0.75rem; margin-bottom: 8px;">Data visible to both, but only for own party</p>
+    <ul>
+      <li>Own CC balance (unlocked + locked)</li>
+      <li>Own faucet coupon history</li>
+      <li>Own transfer events (sent/received)</li>
+      <li>Own BuyMemberTraffic purchases</li>
+      <li>Own wallet transactions</li>
+      <li>Holding fee rate (same for everyone)</li>
+      <li>Current round number</li>
+    </ul>
+  </div>
+  <div class="col-card">
+    <h4 class="tag-rv">Regular Validator-Only</h4>
+    <p style="color: var(--sub); font-size: 0.75rem; margin-bottom: 8px;">Private data SVs cannot see either</p>
+    <ul>
+      <li>Own private smart contracts</li>
+      <li>Bilateral deals they're party to</li>
+      <li>Client app transaction payloads</li>
+      <li>Full Wallet API (write access)</li>
+      <li>Own Participant API (Ledger API)</li>
+      <li>Contract details for private workflows</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Key Insight for BCW/Arkhia</h3>
+  <p>This scan tool gives us <span class="tag-sv">SV-level read access</span> to the Canton Network by connecting to <code>scan.sv-1.global.canton.network</code> via kubectl port-forward. We see the <strong>entire left circle</strong> — all governance, all validators, all public transactions — even though Arkhia operates as a regular validator.</p>
+  <br/>
+  <p>What we <strong>cannot</strong> see: the private contracts that make up the actual business activity on Canton (tokenization, bilateral trades, RWA settlements). The only signal we have for that private activity is <code>BuyMemberTraffic</code> — when validators pay for sequencer bandwidth to process those invisible transactions.</p>
+  <br/>
+  <p>An SV upgrade would not change this visibility — private contracts remain private. The value of SV status is <strong>governance power</strong> (voting on network parameters, sponsoring validators) and <strong>economic participation</strong> (weight-based CC minting).</p>
+</div>
+
+<div class="card">
+  <h3>CLI Commands Mapped to Venn Regions</h3>
+  <ul>
+    <li><span class="tag-sv">SV-only:</span> <code>all-validator-holdings</code>, <code>transfer-leaderboard</code>, <code>traffic-leaderboard</code>, <code>party-growth</code>, <code>top-parties</code>, <code>search-updates</code></li>
+    <li><span class="tag-both">Shared:</span> <code>party-updates --validator arkhia</code>, <code>wallet-transactions</code>, <code>wallet-balance</code>, <code>holdings-summary</code></li>
+    <li><span class="tag-rv">Validator-only:</span> Not accessible via Scan API — would require Participant/Wallet API connection</li>
+  </ul>
+</div>
+
+</body>
+</html>

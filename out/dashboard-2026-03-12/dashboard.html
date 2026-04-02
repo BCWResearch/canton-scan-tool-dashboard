@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canton Network Dashboard — QA Snapshot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 24px; }
+  h1 { font-size: 1.6rem; font-weight: 700; color: #f8fafc; }
+  .subtitle { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+  header { margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; }
+  .badge { background: #1e3a5f; border: 1px solid #2563eb; color: #60a5fa;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+
+  /* KPI Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .kpi-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 6px; }
+  .kpi-value { font-size: 1.8rem; font-weight: 700; color: #f1f5f9; line-height: 1; }
+  .kpi-sub { font-size: 0.75rem; color: #94a3b8; margin-top: 6px; }
+  .kpi.blue { border-left: 4px solid #3b82f6; }
+  .kpi.green { border-left: 4px solid #22c55e; }
+  .kpi.purple { border-left: 4px solid #a855f7; }
+  .kpi.orange { border-left: 4px solid #f97316; }
+  .kpi.teal { border-left: 4px solid #14b8a6; }
+  .kpi.rose { border-left: 4px solid #f43f5e; }
+
+  /* Chart grid */
+  .charts-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .card-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+                 color: #94a3b8; margin-bottom: 4px; }
+  .card-note { font-size: 0.7rem; color: #475569; margin-bottom: 14px; }
+  .col-6 { grid-column: span 6; }
+  .col-4 { grid-column: span 4; }
+  .col-8 { grid-column: span 8; }
+  .col-12 { grid-column: span 12; }
+  .col-3 { grid-column: span 3; }
+  canvas { max-width: 100%; }
+
+  /* Section headers */
+  .section-header { grid-column: span 12; margin-top: 8px; padding-bottom: 8px;
+                     border-bottom: 1px solid #334155; }
+  .section-header h2 { font-size: 0.9rem; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: .08em; }
+  .section-header p { font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .col-6, .col-4, .col-8, .col-3 { grid-column: span 12; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Canton Network Dashboard</h1>
+    <div class="subtitle">QA (Test Network) · Snapshot: 2026-03-12 · Round 88,113 · Source: Scan API</div>
+  </div>
+  <span class="badge">⚠ QA Data — Prototype</span>
+</header>
+
+<!-- KPI Row -->
+<div class="kpi-grid">
+  <div class="kpi blue">
+    <div class="kpi-label">Total Validators</div>
+    <div class="kpi-value">631</div>
+    <div class="kpi-sub">450 holding CC</div>
+  </div>
+  <div class="kpi green">
+    <div class="kpi-label">CC in Circulation</div>
+    <div class="kpi-value">2.17B</div>
+    <div class="kpi-sub">Canton Coin tokens</div>
+  </div>
+  <div class="kpi purple">
+    <div class="kpi-label">Amulet Price</div>
+    <div class="kpi-value">$0.0755</div>
+    <div class="kpi-sub">USD · Round 88,113</div>
+  </div>
+  <div class="kpi orange">
+    <div class="kpi-label">CC Transfers</div>
+    <div class="kpi-value">1,246</div>
+    <div class="kpi-sub">In first 30 pages</div>
+  </div>
+  <div class="kpi teal">
+    <div class="kpi-label">ANS Names</div>
+    <div class="kpi-value">31</div>
+    <div class="kpi-sub">13 SV + 17 unverified</div>
+  </div>
+  <div class="kpi rose">
+    <div class="kpi-label">Gov. Events</div>
+    <div class="kpi-value">3,336</div>
+    <div class="kpi-sub">19 distinct action types</div>
+  </div>
+</div>
+
+<div class="charts-grid">
+
+  <!-- Section 1: Network Health -->
+  <div class="section-header">
+    <h2>Network Health &amp; Decentralization</h2>
+    <p>Validator reliability, growth rate, and distribution across Super Validators</p>
+  </div>
+
+  <!-- Reliability histogram -->
+  <div class="card col-4">
+    <div class="card-title">Validator Reliability Distribution</div>
+    <div class="card-note">% of rounds collected / total rounds active · Data source: validator licenses</div>
+    <canvas id="chartReliability" height="220"></canvas>
+  </div>
+
+  <!-- Validator growth by round -->
+  <div class="card col-4">
+    <div class="card-title">Validator Growth by Round</div>
+    <div class="card-note">Validators joining per 2,000-round window · firstCollectedInRound</div>
+    <canvas id="chartGrowth" height="220"></canvas>
+  </div>
+
+  <!-- Validators by sponsor -->
+  <div class="card col-4">
+    <div class="card-title">Validators by Sponsor (SV)</div>
+    <div class="card-note">Which Super Validator onboarded each validator · Ecosystem distribution</div>
+    <canvas id="chartSponsors" height="220"></canvas>
+  </div>
+
+  <!-- Section 2: Token Economy -->
+  <div class="section-header">
+    <h2>Token Economy</h2>
+    <p>Balances, issuance policy, holding fees, and monetary parameters</p>
+  </div>
+
+  <!-- Issuance breakdown -->
+  <div class="card col-3">
+    <div class="card-title">Issuance Allocation</div>
+    <div class="card-note">10B tokens/year · How new CC is split</div>
+    <canvas id="chartIssuance" height="200"></canvas>
+  </div>
+
+  <!-- Top validators by balance -->
+  <div class="card col-9">
+    <div class="card-title">Top 15 Validators by Balance</div>
+    <div class="card-note">Total CC holdings (millions) · Data source: /v0/holdings/summary</div>
+    <canvas id="chartBalance" height="200"></canvas>
+  </div>
+
+  <!-- Holding fees -->
+  <div class="card col-12">
+    <div class="card-title">Accumulated Holding Fees — Top Validators</div>
+    <div class="card-note">Fee rate: 1.90259e-05 CC per round · High fees = long-time holder · Tick duration: 600s</div>
+    <canvas id="chartFees" height="120"></canvas>
+  </div>
+
+  <!-- Section 3: Transaction Activity -->
+  <div class="section-header">
+    <h2>Transaction Activity</h2>
+    <p>CC transfer volume, top senders, provider validators, and application traffic</p>
+  </div>
+
+  <!-- Top transfer senders -->
+  <div class="card col-6">
+    <div class="card-title">Top Transfer Senders</div>
+    <div class="card-note">Who initiates the most CC transfers · choice_argument.transfer.sender</div>
+    <canvas id="chartSenders" height="240"></canvas>
+  </div>
+
+  <!-- Top transfer providers -->
+  <div class="card col-6">
+    <div class="card-title">Top Transfer Providers</div>
+    <div class="card-note">Which validators facilitate the most CC moves · choice_argument.transfer.provider</div>
+    <canvas id="chartProviders" height="240"></canvas>
+  </div>
+
+  <!-- Section 4: Governance & Applications -->
+  <div class="section-header">
+    <h2>Governance &amp; Application Usage</h2>
+    <p>SV governance actions and sequencer traffic (proxy for app activity)</p>
+  </div>
+
+  <!-- Governance event types -->
+  <div class="card col-8">
+    <div class="card-title">Governance Event Types (DsoRules_*)</div>
+    <div class="card-note">3,336 total governance events in first 30 pages · SV voting and network management</div>
+    <canvas id="chartGov" height="200"></canvas>
+  </div>
+
+  <!-- Traffic buyers -->
+  <div class="card col-4">
+    <div class="card-title">Traffic Purchases by Validator</div>
+    <div class="card-note">BuyMemberTraffic = sequencer capacity = app usage proxy</div>
+    <canvas id="chartTraffic" height="200"></canvas>
+  </div>
+
+</div>
+
+<script>
+// ── Color palettes ───────────────────────────────────────────────────────────
+const BLUE   = 'rgba(59,130,246,0.85)';
+const GREEN  = 'rgba(34,197,94,0.85)';
+const PURPLE = 'rgba(168,85,247,0.85)';
+const ORANGE = 'rgba(249,115,22,0.85)';
+const TEAL   = 'rgba(20,184,166,0.85)';
+const ROSE   = 'rgba(244,63,94,0.85)';
+const CYAN   = 'rgba(6,182,212,0.85)';
+const AMBER  = 'rgba(245,158,11,0.85)';
+
+const PALETTE = [BLUE,GREEN,PURPLE,ORANGE,TEAL,ROSE,CYAN,AMBER,
+  'rgba(99,102,241,.85)','rgba(236,72,153,.85)','rgba(16,185,129,.85)','rgba(251,191,36,.85)',
+  'rgba(239,68,68,.85)'];
+
+const gridColor = 'rgba(51,65,85,0.6)';
+const textColor = '#94a3b8';
+const defaults = {
+  plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } },
+  scales: {
+    x: { ticks: { color: textColor, font:{size:10} }, grid: { color: gridColor } },
+    y: { ticks: { color: textColor, font:{size:10} }, grid: { color: gridColor } }
+  }
+};
+
+// ── Chart 1: Reliability ──────────────────────────────────────────────────────
+new Chart('chartReliability', {
+  type: 'bar',
+  data: {
+    labels: ["0\u20139%", "10\u201319%", "20\u201329%", "30\u201339%", "40\u201349%", "50\u201359%", "60\u201369%", "70\u201379%", "80\u201389%", "90\u201399%"],
+    datasets: [{ label: 'Validators', data: [79, 3, 2, 1, 1, 0, 5, 3, 10, 527],
+      backgroundColor: PALETTE, borderRadius: 4 }]
+  },
+  options: { ...defaults, plugins: { legend: { display: false },
+    tooltip: { callbacks: { title: (i) => i[0].label + ' reliability' } } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Reliability Range',color:textColor} },
+               y: { ...defaults.scales.y, title:{display:true,text:'# Validators',color:textColor} } } }
+});
+
+// ── Chart 2: Validator growth ─────────────────────────────────────────────────
+new Chart('chartGrowth', {
+  type: 'bar',
+  data: {
+    labels: ["R0", "R66,000", "R68,000", "R70,000", "R72,000", "R74,000", "R76,000", "R78,000", "R80,000", "R82,000", "R84,000", "R86,000"],
+    datasets: [{ label: 'New Validators', data: [73, 189, 38, 42, 22, 25, 15, 39, 26, 30, 35, 97],
+      backgroundColor: TEAL, borderRadius: 4 }]
+  },
+  options: { ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Round (first collected)',color:textColor},
+                     ticks:{maxRotation:45,font:{size:9}} },
+               y: { ...defaults.scales.y, title:{display:true,text:'Validators Joined',color:textColor} } } }
+});
+
+// ── Chart 3: Sponsors ────────────────────────────────────────────────────────
+new Chart('chartSponsors', {
+  type: 'doughnut',
+  data: {
+    labels: ["Global-Synchronizer-Foundation", "Digital-Asset-2", "MPC-Holding-Inc", "Five-North-1", "Cumberland-1", "Tradeweb-Markets-1", "C7-Technology-Services-Limited", "SV-Nodeops-Limited", "Liberty-City-Ventures-1", "Cumberland-2", "Digital-Asset-1", "Proof-Group-1", "Orb-1-LP-1"],
+    datasets: [{ data: [364, 135, 54, 23, 12, 9, 8, 7, 5, 4, 4, 3, 3], backgroundColor: PALETTE, borderWidth: 1, borderColor: '#0f172a' }]
+  },
+  options: {
+    plugins: { legend: { position: 'right', labels: { color: textColor, font:{size:9}, boxWidth:12 } },
+               tooltip: { callbacks: { label: (i) => ` ${i.label}: ${i.raw} validators` } } },
+    cutout: '55%'
+  }
+});
+
+// ── Chart 4: Issuance breakdown ───────────────────────────────────────────────
+new Chart('chartIssuance', {
+  type: 'pie',
+  data: {
+    labels: ['Validator Rewards (18%)', 'App Rewards (62%)', 'SV Rewards (20.0%)'],
+    datasets: [{ data: [18.0, 62.0, 20.0],
+      backgroundColor: [GREEN, ORANGE, PURPLE], borderWidth: 1, borderColor: '#0f172a' }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { color: textColor, font:{size:9}, boxWidth:12 } },
+      tooltip: { callbacks: { label: (i) => ` ${i.label}` } }
+    }
+  }
+});
+
+// ── Chart 5: Top balances ─────────────────────────────────────────────────────
+new Chart('chartBalance', {
+  type: 'bar',
+  data: {
+    labels: ["DigitalAsset-Wallet-1", "Global-Synchronizer-Foundation", "Cumberland-2", "Cumberland-1", "Cumberland-GasStation-1", "Tradeweb-Markets-1", "Orb-1-LP-1", "Liberty-City-Ventures-1", "circle-validator-1", "GSF-validator-1", "Five-North-1", "MPC-Holding-Inc", "TRIZEGroup-cantonTestnetValidator-1", "Proof-Group-1", "dfnstest1"],
+    datasets: [{ label: 'Balance (M CC)', data: [343.73, 259.2, 140.6, 140.54, 118.92, 104.61, 104.46, 104.44, 99.01, 40.39, 34.18, 22.49, 16.16, 15.83, 12.46],
+      backgroundColor: PALETTE, borderRadius: 4 }]
+  },
+  options: { indexAxis: 'y', ...defaults,
+    plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Million CC',color:textColor} },
+               y: { ...defaults.scales.y, ticks:{font:{size:9}} } } }
+});
+
+// ── Chart 6: Holding fees ─────────────────────────────────────────────────────
+new Chart('chartFees', {
+  type: 'bar',
+  data: {
+    labels: ["kaiko-testnet-1", "MPCH-CHACvn-1", "3trade-General-1", "Nightly", "Republic-validator-1", "bitdynamicsab-testnet-1", "figment-testnetvalidator-1", "starlightnode-validator-1", "thetie-validator-0", "thetie-validator-0", "calastone-ccntest-1", "Allsafe-validator-1", "ppbcn-validator-0", "DFNS-validator-1", "nodeMonster-wallet-1"],
+    datasets: [{ label: 'Accumulated Fees (CC)', data: [19.7089394156, 10.026037844, 9.7558165236, 7.1823674647, 6.4783316772, 5.9597352409, 5.2871528849, 4.8280585272, 4.4141800907, 4.108072328, 3.3456831553, 3.2839191517, 3.2649949828, 3.26484444, 3.2280102976],
+      backgroundColor: ROSE, borderRadius: 4 }]
+  },
+  options: { ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, ticks:{font:{size:9}} },
+               y: { ...defaults.scales.y, title:{display:true,text:'CC Fees',color:textColor} } } }
+});
+
+// ── Chart 7: Transfer senders ─────────────────────────────────────────────────
+new Chart('chartSenders', {
+  type: 'bar',
+  data: {
+    labels: ["Five-North-1", "digitalasset-validator1-1", "digitalasset-splitwell-1", "Digital-Asset-2", "Global-Synchronizer-Foundation", "Tradeweb-Markets-1", "C7-Technology-Services-Limited", "C7-validator-1", "GSF-validator-1", "GSF-validator-2", "DFNS-validator-1", "dteamtech-validator-1", "MPC-Holding-Inc", "M1-validator-1", "palladium-wallet-1"],
+    datasets: [{ label: 'Transfers Sent', data: [39, 39, 39, 39, 39, 39, 39, 38, 38, 37, 37, 37, 36, 33, 33],
+      backgroundColor: BLUE, borderRadius: 4 }]
+  },
+  options: { indexAxis: 'y', ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Transfer Count',color:textColor} },
+               y: { ...defaults.scales.y, ticks:{font:{size:9}} } } }
+});
+
+// ── Chart 8: Transfer providers ───────────────────────────────────────────────
+new Chart('chartProviders', {
+  type: 'bar',
+  data: {
+    labels: ["Five-North-1", "digitalasset-validator1-1", "digitalasset-splitwell-1", "Digital-Asset-2", "Global-Synchronizer-Foundation", "Tradeweb-Markets-1", "C7-Technology-Services-Limited", "C7-validator-1", "GSF-validator-1", "GSF-validator-2", "DFNS-validator-1", "dteamtech-validator-1", "MPC-Holding-Inc", "M1-validator-1", "palladium-wallet-1"],
+    datasets: [{ label: 'Transfers Facilitated', data: [39, 39, 39, 39, 39, 39, 39, 38, 38, 37, 37, 37, 36, 33, 33],
+      backgroundColor: GREEN, borderRadius: 4 }]
+  },
+  options: { indexAxis: 'y', ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Transfer Count',color:textColor} },
+               y: { ...defaults.scales.y, ticks:{font:{size:9}} } } }
+});
+
+// ── Chart 9: Governance events ────────────────────────────────────────────────
+new Chart('chartGov', {
+  type: 'bar',
+  data: {
+    labels: ["SubmitStatusReport", "ConfirmAction", "ReceiveSvRewardCoupon", "ExecuteConfirmedAction", "ExpireStaleConfirmation", "OnboardValidator", "AdvanceOpenMiningRounds", "MiningRound_Close", "SetSynchronizerNodeConfig", "CastVote", "StartSvOnboarding", "ArchiveSvOnboardingRequest"],
+    datasets: [{ label: 'Event Count', data: [1889, 667, 377, 89, 73, 49, 41, 38, 30, 14, 11, 11],
+      backgroundColor: PALETTE, borderRadius: 4 }]
+  },
+  options: { ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, ticks:{maxRotation:30,font:{size:9}} },
+               y: { ...defaults.scales.y, title:{display:true,text:'Count',color:textColor} } } }
+});
+
+// ── Chart 10: Traffic buyers ──────────────────────────────────────────────────
+new Chart('chartTraffic', {
+  type: 'bar',
+  data: {
+    labels: ["GSF-validator-2", "digitalasset-splitwell-1", "digitalasset-validator1-1", "DFNS-validator-1", "dteamtech-validator-1", "C7-validator-1", "GSF-validator-1", "M1-validator-1", "palladium-wallet-1", "Ubyx-validator-1", "dfnstest1", "DigitalAsset-Wallet-1", "node101-validator-1", "Enigma-validator-1", "ZodiaCustody-validator-1"],
+    datasets: [{ label: 'Traffic Purchases', data: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      backgroundColor: AMBER, borderRadius: 4 }]
+  },
+  options: { indexAxis: 'y', ...defaults, plugins: { legend: { display: false } },
+    scales: { x: { ...defaults.scales.x, title:{display:true,text:'Purchases',color:textColor} },
+               y: { ...defaults.scales.y, ticks:{font:{size:9}} } } }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canton Network — PROD Dashboard v3</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg: #0f1117; --card: #1a1d27; --border: #2a2d3a; --text: #ffffff; --sub: #d4d4d8; --accent: #3b82f6; --green: #22c55e; --amber: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .header h1 { font-size: 1.6rem; font-weight: 700; }
+  .badge { background: var(--green); color: #000; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+  .date { color: var(--sub); font-size: 0.85rem; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi-label { color: var(--sub); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-value { font-size: 1.8rem; font-weight: 700; margin: 4px 0; }
+  .kpi-sub { color: var(--sub); font-size: 0.75rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { font-size: 0.95rem; margin-bottom: 4px; }
+  .card-note { color: var(--sub); font-size: 0.72rem; margin-bottom: 8px; }
+  .card canvas { max-height: 300px; }
+  .full-width { grid-column: 1 / -1; }
+  .full-width canvas { max-height: 360px; }
+  .notes { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 10px; }
+  .notes h3 { margin-bottom: 8px; }
+  .notes p, .notes li { color: var(--sub); font-size: 0.82rem; line-height: 1.6; }
+  .notes ul { padding-left: 20px; }
+  .section-title { font-size: 1.1rem; font-weight: 600; margin: 28px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* What Changed card */
+  .upgrade-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .upgrade-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+  .upgrade-card p { color: var(--sub); font-size: 0.82rem; line-height: 1.6; margin-bottom: 14px; }
+  .upgrade-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 14px 0; }
+  .upgrade-table th { text-align: left; padding: 10px 14px; background: #22252f; color: var(--text); border-bottom: 2px solid var(--border); font-weight: 600; }
+  .upgrade-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); color: var(--sub); }
+  .upgrade-table tr:last-child td { border-bottom: none; }
+  .upgrade-table td:first-child { color: var(--text); font-weight: 500; }
+  .upgrade-table td:nth-child(3) { color: var(--green); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>Canton Network Dashboard</h1>
+    <span class="date">Generated 2026-03-25 · PROD mainnet · v3 (full-coverage data)</span>
+  </div>
+  <span class="badge">PROD v3</span>
+</div>
+
+<!-- What Changed in v3 -->
+<div class="upgrade-card">
+  <h3>Dashboard v3: Full-Coverage Data Upgrade</h3>
+  <p>v2 used BuyMemberTraffic events from paginated search-updates (the CLI's search command). Due to pagination limits (200 pages x ~200 events), each month's scan captured only ~1 day of traffic data. Total bandwidth shown was 5.7 GB. v3 uses the round-party-totals Scan API endpoint, which returns cumulative per-validator statistics in a single call. By fetching snapshots at month boundaries and computing deltas, we now have complete monthly coverage.</p>
+  <table class="upgrade-table">
+    <thead>
+      <tr><th>Metric</th><th>v2 (partial scans)</th><th>v3 (round-party-totals)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Data coverage</td><td>~1 day per month</td><td>Full month</td></tr>
+      <tr><td>Total bandwidth</td><td>5.7 GB</td><td>4,904 GB (860x more)</td></tr>
+      <tr><td>Active buyers (peak)</td><td>Not available</td><td>542 (Dec 2025)</td></tr>
+      <tr><td>CC spent on traffic</td><td>Estimated from $60/MB</td><td>Directly from API</td></tr>
+      <tr><td>App rewards</td><td>Not available</td><td>Per-validator, per-round</td></tr>
+      <tr><td>Months covered</td><td>4 (Dec 25 - Mar 26)</td><td>22 (Jun 24 - Mar 26)</td></tr>
+    </tbody>
+  </table>
+  <p>Why the difference matters: v2 underestimated bandwidth by ~860x because it only sampled ~1/30th of each month. The actual network processes over 1 TB/month of bandwidth purchases as of March 2026, indicating substantial private smart contract activity.</p>
+</div>
+
+<!-- KPI Row -->
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-label">Total Bandwidth</div>
+    <div class="kpi-value">4.9 TB</div>
+    <div class="kpi-sub">22 months · Jun 2024 – Mar 2026</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Latest Month</div>
+    <div class="kpi-value">1,127 GB</div>
+    <div class="kpi-sub">Mar 2026 · 196 active buyers</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Active Buyers (peak)</div>
+    <div class="kpi-value">542</div>
+    <div class="kpi-sub">Dec 2025 · validators purchasing bandwidth</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Total CC Spent</div>
+    <div class="kpi-value">2.7B CC</div>
+    <div class="kpi-sub">On bandwidth purchases · all-time</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Total Validators</div>
+    <div class="kpi-value">865</div>
+    <div class="kpi-sub">In latest round-party-totals snapshot</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Tokenization/RWA</div>
+    <div class="kpi-value">234.9 GB</div>
+    <div class="kpi-sub">4.8% of total bandwidth · 16 validators</div>
+  </div>
+</div>
+
+<!-- ========== SECTION 1: Validator Health & Growth (unchanged from v2) ========== -->
+<div class="section-title">Validator Health & Growth</div>
+<div class="grid">
+  <div class="card">
+    <h3>Cumulative Validator Count</h3>
+    <div class="card-note">Each validator's first faucet coupon round → calendar date · Round ≈ 10 min</div>
+    <canvas id="cumValidators" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Current Validator Liveness</h3>
+    <div class="card-note">Based on last faucet coupon submission vs current round · Direct measurement of "is this validator running?"</div>
+    <canvas id="reliabilityDonut" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Active vs Offline Validators by Month</h3>
+    <div class="card-note">Active = last faucet coupon submitted during or after this month · Based on lastReceivedFor round</div>
+    <canvas id="activeValidators" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>New Validators Onboarded per Month</h3>
+    <div class="card-note">Count of validators whose first faucet coupon falls within each month</div>
+    <canvas id="newValidators" height="160"></canvas>
+  </div>
+  <div class="card full-width">
+    <h3>Validators per Super Validator Over Time</h3>
+    <div class="card-note">Click any SV in the legend to show/hide · All sponsors included</div>
+    <canvas id="svChart" height="200"></canvas>
+  </div>
+</div>
+
+<!-- ========== SECTION 2: Holdings & Economic Activity (unchanged from v2) ========== -->
+<div class="section-title">Holdings & Economic Activity</div>
+<div class="grid">
+  <div class="card">
+    <h3>Top Validators by CC Holdings</h3>
+    <div class="card-note">Canton Coin balance per validator · CC is the network utility token used to pay fees and earn rewards · 3 batches failed due to API limits</div>
+    <canvas id="topHolders" height="260"></canvas>
+  </div>
+  <div class="card">
+    <h3>CC Transfer Volume by Month</h3>
+    <div class="card-note">AmuletRules_Transfer events · CC movements between wallets (fee payments, rewards, transfers)</div>
+    <canvas id="transferVolume" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Top Transfer Senders</h3>
+    <div class="card-note">Who initiates the most CC transfers · Most active wallets/apps moving the utility token</div>
+    <canvas id="topSenders" height="200"></canvas>
+  </div>
+  <div class="card">
+    <h3>Top Transfer Providers (Facilitators)</h3>
+    <div class="card-note">Which validators submit transfers on behalf of users · Validator market share</div>
+    <canvas id="topProviders" height="200"></canvas>
+  </div>
+</div>
+
+<!-- ========== SECTION 3: Bandwidth & Network Activity (NEW in v3) ========== -->
+<div class="section-title">Bandwidth & Network Activity</div>
+<div class="grid">
+  <div class="card">
+    <h3>Monthly Bandwidth (GB)</h3>
+    <div class="card-note">Total bandwidth purchased per month via BuyMemberTraffic · round-party-totals endpoint · complete coverage</div>
+    <canvas id="bwMonthlyLine" height="170"></canvas>
+  </div>
+  <div class="card">
+    <h3>Active Bandwidth Buyers by Month</h3>
+    <div class="card-note">Distinct validators with bandwidth purchases each month</div>
+    <canvas id="activeBuyersBar" height="170"></canvas>
+  </div>
+  <div class="card full-width">
+    <h3>Monthly Bandwidth by Category (GB)</h3>
+    <div class="card-note">Stacked by business category · Categories based on public company information</div>
+    <canvas id="bwByCategoryMonth" height="220"></canvas>
+  </div>
+  <div class="card">
+    <h3>Category Totals — All-Time (GB)</h3>
+    <div class="card-note">Total bandwidth consumed per category · Jun 2024 – Mar 2026</div>
+    <canvas id="categoryTotals" height="180"></canvas>
+  </div>
+  <div class="card">
+    <h3>CC Spent on Bandwidth by Month</h3>
+    <div class="card-note">Canton Coin spent on BuyMemberTraffic · directly from API</div>
+    <canvas id="ccSpentMonth" height="180"></canvas>
+  </div>
+  <div class="card full-width">
+    <h3>Top 25 Validators by Bandwidth (GB)</h3>
+    <div class="card-note">Colored by business category · All-time cumulative bandwidth</div>
+    <canvas id="topBwValidators" height="350"></canvas>
+  </div>
+  <div class="card full-width">
+    <h3>Top 15 Validators by App Rewards (CC)</h3>
+    <div class="card-note">Colored by business category · CC earned by validators whose applications generate network activity</div>
+    <canvas id="topAppRewards" height="260"></canvas>
+  </div>
+</div>
+
+<!-- Methodology -->
+<div class="notes">
+  <h3>Methodology & Data Notes</h3>
+  <ul>
+    <li><strong>Source:</strong> Canton Network PROD Scan API via kubectl port-forward. Endpoint: POST /v0/round-party-totals.</li>
+    <li><strong>Data method:</strong> Cumulative snapshots fetched at monthly intervals (every ~4,500 rounds). Monthly values computed as delta between consecutive snapshots.</li>
+    <li><strong>Coverage:</strong> Complete — round-party-totals returns all-time cumulative data per validator per round. No pagination limits.</li>
+    <li><strong>Bandwidth</strong> = bytes purchased via BuyMemberTraffic. This is sequencer bandwidth consumed by private smart contract execution. The only observable proxy for private activity (tokenization, bilateral trades, etc.).</li>
+    <li><strong>Categories</strong> based on public company information from cantonecosystem.com, canton.foundation, and press releases. MPCH-* validators categorized as Infrastructure/NaaS (they run validators for separate clients).</li>
+    <li><strong>App rewards</strong> = CC earned by validators whose applications generate network activity. High app rewards indicate popular/active applications.</li>
+    <li><strong>On-chain pricing:</strong> $60/MB (extraTrafficPrice), but CC spent is now directly from the API rather than estimated.</li>
+    <li><strong>Validator liveness</strong> from top-validators-by-validator-faucets endpoint (faucet coupon submission history).</li>
+    <li><strong>Sections 1-2</strong> (Validator Health, Holdings) use data from v2 (search-updates + holdings/summary). Section 3 uses the new round-party-totals endpoint for complete coverage.</li>
+  </ul>
+</div>
+
+<script>
+Chart.defaults.color = '#d4d4d8';
+Chart.defaults.borderColor = '#2a2d3a';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.responsive = true;
+const BLUE='#3b82f6', GREEN='#22c55e', AMBER='#f59e0b', RED='#ef4444', PURPLE='#a855f7', CYAN='#06b6d4';
+
+const CAT_COLORS = {
+  'Wallet': '#3b82f6',
+  'Infrastructure/NaaS': '#a855f7',
+  'Exchange/Trading': '#f59e0b',
+  'DeFi/DEX': '#22c55e',
+  'Tokenization/RWA': '#ef4444',
+  'Data/Analytics': '#06b6d4',
+  'Other': '#71717a'
+};
+
+// ========== SECTION 1: Validator Health & Growth (unchanged from v2) ==========
+
+new Chart('cumValidators', {
+  type: 'line',
+  data: { labels: ["Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],
+    datasets: [{ label: 'Total Validators', data: [32, 40, 45, 48, 59, 63, 73, 84, 111, 147, 227, 253, 333, 445, 625, 667, 693, 719, 797, 870, 932],
+      borderColor: BLUE, backgroundColor: BLUE+'22', fill: true, tension: 0.3, pointRadius: 2 }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart('reliabilityDonut', {
+  type: 'doughnut',
+  data: { labels: ["Online now (<1 day)", "Recent (<1 week)", "Stale (1w-1mo)", "Offline (1-3mo)", "Dead (3mo+)", "Never started"],
+    datasets: [{ data: [832, 8, 9, 5, 70, 8],
+      backgroundColor: [GREEN,'#4ade80',AMBER,'#fb923c',RED,'#71717a'], borderWidth: 2, borderColor: '#1a1d27' }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 8, font: { size: 11 } } } } }
+});
+
+new Chart('activeValidators', {
+  type: 'bar',
+  data: { labels: ["Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],
+    datasets: [
+      { label: 'Active (last coupon >= month start)', data: [0, 8, 13, 15, 26, 29, 39, 49, 74, 106, 185, 207, 281, 387, 561, 594, 611, 632, 706, 777, 833], backgroundColor: GREEN },
+      { label: 'Offline', data: [32, 32, 32, 33, 33, 34, 34, 35, 37, 41, 42, 46, 52, 58, 64, 73, 82, 87, 91, 93, 99], backgroundColor: RED+'66' }
+    ]
+  },
+  options: { responsive: true, scales: { x: { stacked: true }, y: { stacked: true } } }
+});
+
+new Chart('newValidators', {
+  type: 'bar',
+  data: { labels: ["Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"],
+    datasets: [{ label: 'New Validators', data: [32, 8, 5, 3, 11, 4, 10, 11, 27, 36, 80, 26, 80, 112, 180, 42, 26, 26, 78, 73, 62], backgroundColor: AMBER+'cc' }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart('svChart', {
+  type: 'line',
+  data: { labels: ["Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26"], datasets: [{
+      label: 'Digital-Asset-2',
+      data: [5, 8, 10, 11, 12, 12, 12, 19, 30, 46, 82, 86, 138, 203, 303, 342, 359, 370, 397, 410, 426],
+      borderColor: '#FF6384', backgroundColor: '#FF638422',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Global-Synchronizer-Foundation',
+      data: [12, 12, 14, 15, 20, 21, 23, 24, 28, 37, 54, 61, 69, 85, 130, 132, 136, 143, 170, 203, 245],
+      borderColor: '#36A2EB', backgroundColor: '#36A2EB22',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'MPC-Holding-Inc',
+      data: [1, 1, 2, 2, 3, 3, 5, 5, 5, 8, 18, 22, 22, 30, 38, 38, 39, 39, 53, 68, 69],
+      borderColor: '#FFCE56', backgroundColor: '#FFCE5622',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Five-North-1',
+      data: [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 10, 12, 22, 30, 40, 40, 42, 44, 47, 49, 52],
+      borderColor: '#4BC0C0', backgroundColor: '#4BC0C022',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Proof-Group-1',
+      data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 11, 17, 22, 33, 46, 46, 46, 46, 49, 50, 50],
+      borderColor: '#9966FF', backgroundColor: '#9966FF22',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Digital-Asset-1',
+      data: [3, 3, 3, 3, 3, 3, 3, 3, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 15, 19, 19],
+      borderColor: '#FF9F40', backgroundColor: '#FF9F4022',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Cumberland-1',
+      data: [3, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 11, 11, 11, 11, 11, 12, 16, 16, 19, 19],
+      borderColor: '#C9CBCF', backgroundColor: '#C9CBCF22',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Cumberland-2',
+      data: [1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 6, 6, 6, 7, 11, 11, 12, 12, 14, 15, 15],
+      borderColor: '#7BC8A4', backgroundColor: '#7BC8A422',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'C7-Technology-Services-Limited',
+      data: [0, 0, 0, 0, 0, 0, 6, 8, 9, 9, 9, 9, 9, 12, 12, 12, 12, 12, 12, 13, 13],
+      borderColor: '#ff7eb3', backgroundColor: '#ff7eb322',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'SV-Nodeops-Limited',
+      data: [1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 6, 6, 6, 6, 6, 7, 7, 7, 7],
+      borderColor: '#FF6B6B', backgroundColor: '#FF6B6B22',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Tradeweb-Markets-1',
+      data: [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 5, 5, 5, 5, 5, 6, 7, 7, 7],
+      borderColor: '#4ECDC4', backgroundColor: '#4ECDC422',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Orb-1-LP-1',
+      data: [0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+      borderColor: '#45B7D1', backgroundColor: '#45B7D122',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Orb-1-LP',
+      data: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+      borderColor: '#96CEB4', backgroundColor: '#96CEB422',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Liberty-City-Ventures-1',
+      data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+      borderColor: '#FFEAA7', backgroundColor: '#FFEAA722',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    },{
+      label: 'Liberty-City-Ventures',
+      data: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+      borderColor: '#DFE6E9', backgroundColor: '#DFE6E922',
+      fill: false, tension: 0.3, borderWidth: 2, pointRadius: 0, pointHitRadius: 8
+    }] },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 8, font: { size: 11 } } } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// ========== SECTION 2: Holdings & Economic Activity (unchanged from v2) ==========
+
+new Chart('topHolders', {
+  type: 'bar',
+  data: { labels: ["twmain-kms-01", "validator_Broadridge", "validator_validator_service_user", "TRM-validator-1", "Chainlink-Mainnet-1", "Elliptic-validator-1", "bitwave-finance-1", "TextureCapital-validator-1", "temple-mainnet-1", "castleisland-validator-1", "LCV-AppValidator-1", "validator_validator_service_user", "rwaxyz-validator-1", "pixelplex-mainnet-3", "validator_validator_service_user"],
+    datasets: [{ label: 'CC Holdings', data: [1614159613, 1458024302, 399836102, 48299877, 43726038, 31902561, 24443227, 21517249, 17905225, 12841380, 10979601, 6158781, 5397287, 5189516, 4731593], backgroundColor: '#22d3ee' }]
+  },
+  options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false },
+    tooltip: { callbacks: { label: function(ctx) { return ctx.parsed.x.toLocaleString() + ' CC'; } } }
+  } }
+});
+
+new Chart('transferVolume', {
+  type: 'bar',
+  data: { labels: ["Dec 25", "Jan 26", "Feb 26", "Mar 26"],
+    datasets: [{ label: 'Transfers', data: [21169, 26931, 25661, 33416], backgroundColor: BLUE }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart('topSenders', {
+  type: 'bar',
+  data: { labels: ["33ef960997834fd09f0d6c8a6487c56c", "bron", "CantonSwap", "d874f1b5-1ef5-43f3-bda2-2254971177d7", "rpsender", "party-28dc4516-b5ca-44ff-86c7-2107e90a6807", "cantonwallet-airdrops12", "cantonwallet-airdrops15", "mandalo-rewards", "c3cc15742e5b23852d9d17c56e383bd4"],
+    datasets: [{ label: 'Transfers Sent', data: [6582, 5949, 2200, 1620, 1497, 1347, 1223, 1199, 1108, 1074], backgroundColor: AMBER }]
+  },
+  options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart('topProviders', {
+  type: 'bar',
+  data: { labels: ["send-cantonwallet-1", "cantor8-digik-1", "MPCH-BRONdvn-1", "pixelplex-mainnet-3", "openvector-mainnet-1", "cypherock-mainnet-1", "temple-mainnet-1", "modulo-mainnet-2", "CantonSwap", "party-28dc4516-b5ca-44ff-86c7-2107e90a6807"],
+    datasets: [{ label: 'Transfers Facilitated', data: [9922, 7702, 5979, 4865, 3858, 3597, 2417, 2225, 2200, 2065], backgroundColor: PURPLE }]
+  },
+  options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+});
+
+// ========== SECTION 3: Bandwidth & Network Activity (NEW in v3) ==========
+
+const bwMonthLabels = ["Jun 24","Jul 24","Aug 24","Sep 24","Oct 24","Nov 24","Dec 24","Jan 25","Feb 25","Mar 25","Apr 25","May 25","Jun 25","Jul 25","Aug 25","Sep 25","Oct 25","Nov 25","Dec 25","Jan 26","Feb 26","Mar 26"];
+
+// 1. Monthly Bandwidth (GB) — line chart
+new Chart('bwMonthlyLine', {
+  type: 'line',
+  data: {
+    labels: bwMonthLabels,
+    datasets: [{
+      label: 'Bandwidth (GB)',
+      data: [0.0, 0.0, 1.2, 2.0, 2.0, 0.6, 1.6, 3.7, 4.8, 9.1, 20.3, 48.0, 103.7, 153.1, 152.0, 153.3, 309.3, 573.9, 350.3, 792.5, 1095.8, 1127.4],
+      borderColor: BLUE,
+      backgroundColor: BLUE+'22',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, title: { display: true, text: 'GB', color: '#ffffff' } } }
+  }
+});
+
+// 2. Active Bandwidth Buyers by Month — bar chart
+new Chart('activeBuyersBar', {
+  type: 'bar',
+  data: {
+    labels: bwMonthLabels,
+    datasets: [{
+      label: 'Active Buyers',
+      data: [11, 2, 5, 6, 19, 6, 25, 10, 11, 16, 19, 71, 134, 88, 128, 174, 135, 173, 542, 185, 194, 196],
+      backgroundColor: GREEN
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// 3. Monthly Bandwidth by Category (GB) — stacked bar
+const bwCatCategories = ["Wallet", "Infrastructure/NaaS", "Exchange/Trading", "DeFi/DEX", "Tokenization/RWA", "Data/Analytics", "Other"];
+const bwCatData = {
+  "Wallet":              [0, 0, 1.2/1000*1000, 2.4/1000, 4.8/1000, 0, 13.2/1000, 0, 0, 0, 0, 2.4/1000, 4.8/1000, 2.4/1000, 7.2/1000, 3707.9/1000, 54265.2/1000, 121664.7/1000, 113315.7/1000, 215531.0/1000, 386738.2/1000, 547621.1/1000],
+  "Infrastructure/NaaS": [2.0/1000, 0, 0, 2.0/1000, 2.0/1000, 0, 0, 883.9/1000, 2771.7/1000, 4754.7/1000, 15325.4/1000, 36800.8/1000, 77274.3/1000, 121862.3/1000, 107865.5/1000, 94337.9/1000, 101485.1/1000, 148111.9/1000, 96610.5/1000, 159934.8/1000, 149899.3/1000, 170226.6/1000],
+  "Exchange/Trading":    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.2/1000, 0, 92.4/1000, 177.6/1000, 21.6/1000, 187544.4/1000, 371112.0/1000, 218482.2/1000],
+  "DeFi/DEX":            [0, 0, 0, 0, 0, 0, 1206.2/1000, 2731.2/1000, 1708.2/1000, 3733.8/1000, 3816.8/1000, 8500.6/1000, 16696.5/1000, 17693.3/1000, 18949.4/1000, 23723.7/1000, 24830.8/1000, 6659.2/1000, 38754.3/1000, 149806.3/1000, 77107.8/1000, 41327.0/1000],
+  "Tokenization/RWA":    [1.2/1000, 0, 1.2/1000, 0, 1.2/1000, 0, 1.2/1000, 0, 0, 2.0/1000, 5.2/1000, 36.8/1000, 170.0/1000, 1762.3/1000, 4785.2/1000, 5283.9/1000, 22401.5/1000, 106392.6/1000, 34150.3/1000, 27801.4/1000, 20727.7/1000, 11422.5/1000],
+  "Data/Analytics":      [0, 3.6/1000, 0, 0, 1.2/1000, 0, 1.2/1000, 1.2/1000, 2.0/1000, 3.2/1000, 1.2/1000, 494.4/1000, 4680.4/1000, 4279.2/1000, 5568.0/1000, 10690.5/1000, 76188.0/1000, 123208.8/1000, 29317.6/1000, 10068.0/1000, 2122.4/1000, 1876.8/1000],
+  "Other":               [12.4/1000, 45.5/1000, 1239.3/1000, 2028.8/1000, 2022.5/1000, 595.5/1000, 337.2/1000, 132.8/1000, 277.6/1000, 642.3/1000, 1176.7/1000, 2153.4/1000, 4845.8/1000, 7465.9/1000, 14832.5/1000, 15511.5/1000, 30023.2/1000, 67698.1/1000, 38103.3/1000, 41772.6/1000, 88057.5/1000, 136456.2/1000]
+};
+
+// Round the computed values
+Object.keys(bwCatData).forEach(k => {
+  bwCatData[k] = bwCatData[k].map(v => Math.round(v * 100) / 100);
+});
+
+new Chart('bwByCategoryMonth', {
+  type: 'bar',
+  data: {
+    labels: bwMonthLabels,
+    datasets: bwCatCategories.map(cat => ({
+      label: cat,
+      data: bwCatData[cat],
+      backgroundColor: CAT_COLORS[cat]
+    }))
+  },
+  options: {
+    responsive: true,
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, title: { display: true, text: 'GB', color: '#ffffff' } }
+    },
+    plugins: { legend: { labels: { boxWidth: 12, padding: 8, font: { size: 11 } } } }
+  }
+});
+
+// 4. Category Totals (All-Time) — horizontal bar
+const catNames = ["Wallet", "Infrastructure/NaaS", "Exchange/Trading", "Other", "DeFi/DEX", "Data/Analytics", "Tokenization/RWA"];
+const catTotalsGB = [1442.9, 1288.1, 777.4, 445.8, 437.2, 268.5, 234.9];
+const catBarColors = catNames.map(c => CAT_COLORS[c]);
+
+new Chart('categoryTotals', {
+  type: 'bar',
+  data: {
+    labels: catNames,
+    datasets: [{ label: 'Total GB', data: catTotalsGB, backgroundColor: catBarColors }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { x: { title: { display: true, text: 'GB', color: '#ffffff' } } }
+  }
+});
+
+// 5. CC Spent on Bandwidth by Month — bar chart
+const ccSpentMonths = bwMonthLabels;
+const ccSpentData = [52008, 163699, 4139749, 6778600, 6773623, 1985533, 5197491, 16301449, 57124360, 29251861, 24390271, 57586087, 124406025, 183678502, 182410724, 149046522, 162592357, 297952086, 249615377, 329930034, 394228743, 441351396];
+
+new Chart('ccSpentMonth', {
+  type: 'bar',
+  data: {
+    labels: ccSpentMonths,
+    datasets: [{ label: 'CC Spent', data: ccSpentData, backgroundColor: AMBER }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: function(ctx) {
+        const v = ctx.parsed.y;
+        if (v >= 1e9) return (v/1e9).toFixed(1) + 'B CC';
+        if (v >= 1e6) return (v/1e6).toFixed(1) + 'M CC';
+        if (v >= 1e3) return (v/1e3).toFixed(1) + 'K CC';
+        return v + ' CC';
+      }}}
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { callback: function(v) {
+          if (v >= 1e9) return (v/1e9).toFixed(0) + 'B';
+          if (v >= 1e6) return (v/1e6).toFixed(0) + 'M';
+          if (v >= 1e3) return (v/1e3).toFixed(0) + 'K';
+          return v;
+        }},
+        title: { display: true, text: 'CC', color: '#ffffff' }
+      }
+    }
+  }
+});
+
+// 6. Top 25 Validators by Bandwidth — horizontal bar
+const topBwNames = [
+  "cantonloop-mainnet-1", "temple-mainnet-1", "digitalasset_utility_validator_admin",
+  "cantor8-digik-1", "pixelplex-mainnet-3", "openvector-mainnet-1",
+  "send-cantonwallet-1", "the_tie_validator", "Cantex-validator-1",
+  "MPCH-BRONdvn-1", "Cumberland-GasStation-1", "Fairmint-validator-1",
+  "ObsidianSystems-validator-2", "cypherock-mainnet-1", "iBTC-validator-1",
+  "HelloMoon-validator-1", "brale-prodmainnet-1", "alphadna-mainnet-1",
+  "foundinalsunthy-mainnet-1", "TransferAgent-mainnet-1", "chata-main-2",
+  "noves-validator-1", "validator_Hashnote", "FinoaConsensusServices-validator-1",
+  "nethermind-angkor-1"
+];
+const topBwGB = [838.2, 604.9, 584.6, 302.7, 285.4, 239.9, 204.3, 198.3, 172.6, 170.9, 132.4, 123.3, 117.0, 73.6, 71.1, 63.1, 49.2, 39.1, 36.2, 34.9, 33.6, 27.9, 27.5, 26.5, 24.7];
+const topBwCats = [
+  "Wallet", "Exchange/Trading", "Infrastructure/NaaS",
+  "Wallet", "Infrastructure/NaaS", "DeFi/DEX",
+  "Wallet", "Data/Analytics", "Exchange/Trading",
+  "Infrastructure/NaaS", "DeFi/DEX", "Tokenization/RWA",
+  "Infrastructure/NaaS", "Wallet", "Tokenization/RWA",
+  "DeFi/DEX", "Other", "Other",
+  "Other", "Other", "Data/Analytics",
+  "Data/Analytics", "Tokenization/RWA", "Infrastructure/NaaS",
+  "Infrastructure/NaaS"
+];
+const topBwBarColors = topBwCats.map(c => CAT_COLORS[c]);
+
+new Chart('topBwValidators', {
+  type: 'bar',
+  data: {
+    labels: topBwNames,
+    datasets: [{ label: 'GB', data: topBwGB, backgroundColor: topBwBarColors }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: function(ctx) { return topBwGB[ctx.dataIndex].toFixed(1) + ' GB — ' + topBwCats[ctx.dataIndex]; } } }
+    },
+    scales: { x: { title: { display: true, text: 'GB', color: '#ffffff' } } }
+  }
+});
+
+// 7. Top 15 Validators by App Rewards — horizontal bar
+const appRewardNames = [
+  "party-28dc4516...", "auth0_007c66...", "Cumberland-GasStation-1",
+  "validator_Hashnote", "cantonloop-mainnet-1", "Fairmint-validator-1",
+  "MPCH-BRONdvn-1", "temple-mainnet-1", "send-cantonwallet-1",
+  "the_tie_validator", "openvector-mainnet-1", "proofgroup-validator-1",
+  "auth0_007c68...", "pixelplex-mainnet-3", "931f692d..."
+];
+const appRewardValues = [1997523004, 1400367912, 1057823949, 484531851, 467067415, 343140784, 342985129, 224474515, 223733468, 202247479, 168499451, 166842062, 166052862, 165914615, 152628968];
+const appRewardCats = [
+  "Other", "Other", "DeFi/DEX",
+  "Tokenization/RWA", "Wallet", "Tokenization/RWA",
+  "Infrastructure/NaaS", "Exchange/Trading", "Wallet",
+  "Data/Analytics", "DeFi/DEX", "Other",
+  "Other", "Infrastructure/NaaS", "Other"
+];
+const appRewardColors = appRewardCats.map(c => CAT_COLORS[c]);
+
+new Chart('topAppRewards', {
+  type: 'bar',
+  data: {
+    labels: appRewardNames,
+    datasets: [{ label: 'App Rewards (CC)', data: appRewardValues, backgroundColor: appRewardColors }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: function(ctx) {
+        const v = ctx.parsed.x;
+        let fmt;
+        if (v >= 1e9) fmt = (v/1e9).toFixed(1) + 'B CC';
+        else if (v >= 1e6) fmt = (v/1e6).toFixed(0) + 'M CC';
+        else fmt = v.toLocaleString() + ' CC';
+        return fmt + ' — ' + appRewardCats[ctx.dataIndex];
+      }}}
+    },
+    scales: {
+      x: {
+        ticks: { callback: function(v) {
+          if (v >= 1e9) return (v/1e9).toFixed(1) + 'B';
+          if (v >= 1e6) return (v/1e6).toFixed(0) + 'M';
+          return v;
+        }},
+        title: { display: true, text: 'CC', color: '#ffffff' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

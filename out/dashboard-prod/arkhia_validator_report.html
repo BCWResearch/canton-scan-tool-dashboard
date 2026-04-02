@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arkhia Validator Report — Canton Network</title>
+<style>
+  :root { --bg: #0f1117; --card: #1a1d27; --border: #2a2d3a; --text: #ffffff; --sub: #d4d4d8; --accent: #3b82f6; --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --purple: #a855f7; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; max-width: 1100px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .header h1 { font-size: 1.6rem; font-weight: 700; }
+  .badge { background: var(--purple); color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+  .date { color: var(--sub); font-size: 0.85rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+  .card h3 { font-size: 0.95rem; margin: 16px 0 8px; }
+  .card p, .card li { color: var(--sub); font-size: 0.85rem; line-height: 1.7; }
+  .card ul { padding-left: 20px; }
+  .card code { background: #2a2d3a; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; color: var(--green); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th { text-align: left; color: var(--sub); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 12px; font-size: 0.82rem; border-bottom: 1px solid var(--border); color: var(--sub); }
+  td:first-child { color: var(--text); }
+  .val-good { color: var(--green); }
+  .val-warn { color: var(--amber); }
+  .val-bad { color: var(--red); }
+  .val-neutral { color: var(--sub); }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .kpi-label { color: var(--sub); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-value { font-size: 1.5rem; font-weight: 700; margin: 4px 0; }
+  .kpi-sub { color: var(--sub); font-size: 0.7rem; }
+  .section-title { font-size: 1.1rem; font-weight: 600; margin: 28px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .highlight { background: rgba(59,130,246,0.1); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+  .highlight p { color: var(--text) !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Arkhia Validator — Canton Network Report</h1>
+    <span class="date">Data as of 2026-03-25 · PROD mainnet · Party ID: Arkhia-Validator-1::12208f49...2b9e</span>
+  </div>
+  <span class="badge">VALIDATOR REPORT</span>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-label">CC Balance</div>
+    <div class="kpi-value">214,967</div>
+    <div class="kpi-sub">Unlocked · 0 locked</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Validator Rewards</div>
+    <div class="kpi-value">1.02M CC</div>
+    <div class="kpi-sub">All-time cumulative</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Liveness</div>
+    <div class="kpi-value">99.9%</div>
+    <div class="kpi-sub">24,413 collected / 21 missed</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Bandwidth Purchased</div>
+    <div class="kpi-value">2.4 MB</div>
+    <div class="kpi-sub">2 purchases · 1,768 CC spent</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">App Rewards</div>
+    <div class="kpi-value">0</div>
+    <div class="kpi-sub">No app activity detected</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Network Rank</div>
+    <div class="kpi-value">#482</div>
+    <div class="kpi-sub">of 865 by validator rewards</div>
+  </div>
+</div>
+
+<!-- Section 1: Identity -->
+<div class="section-title">1. Validator Identity</div>
+<div class="card">
+  <table>
+    <tr><td>Name</td><td>Arkhia-Validator-1</td></tr>
+    <tr><td>Party ID</td><td><code>Arkhia-Validator-1::12208f49e6bc2638dc72b1fc7a5cda5380fad110b90c1dbc409296948f14052b2b9e</code></td></tr>
+    <tr><td>Participant ID</td><td><code>PAR::Arkhia-Validator-1::12208f49...2b9e</code></td></tr>
+    <tr><td>Onboarded</td><td class="val-good">Yes</td></tr>
+    <tr><td>Wallet Installed</td><td class="val-good">Yes</td></tr>
+    <tr><td>Featured App Right</td><td class="val-warn">No</td></tr>
+    <tr><td>ANS Name</td><td class="val-warn">Not registered</td></tr>
+    <tr><td>First Faucet Coupon</td><td>Round 63,664 (~Sep 2025) — validator joined 15 months after network launch</td></tr>
+  </table>
+</div>
+
+<!-- Section 2: Monthly Activity -->
+<div class="section-title">2. Monthly Activity History</div>
+<div class="card">
+  <p>Monthly deltas computed from round-party-totals cumulative snapshots.</p>
+  <table>
+    <tr><th>Month</th><th>Bandwidth</th><th>CC Spent</th><th>App Rewards</th><th>Validator Rewards</th><th>Status</th></tr>
+    <tr><td>Before Sep 2025</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="val-neutral">Not yet on network</td></tr>
+    <tr><td>Sep 2025</td><td>1.2 MB</td><td>800 CC</td><td>0</td><td>24,544 CC</td><td class="val-good">First month — joined + initial BW purchase</td></tr>
+    <tr><td>Oct 2025</td><td>0 MB</td><td>0</td><td>0</td><td>301,609 CC</td><td class="val-good">Full month of rewards, no BW needed</td></tr>
+    <tr><td>Nov 2025</td><td>0 MB</td><td>0</td><td>0</td><td>204,684 CC</td><td class="val-good">Active (faucet running)</td></tr>
+    <tr><td>Dec 2025</td><td>1.2 MB</td><td>968 CC</td><td>0</td><td>257,057 CC</td><td class="val-good">Second BW purchase</td></tr>
+    <tr><td>Jan 2026</td><td>0 MB</td><td>0</td><td>0</td><td>159,044 CC</td><td class="val-good">Active</td></tr>
+    <tr><td>Feb 2026</td><td>0 MB</td><td>0</td><td>0</td><td>42,515 CC</td><td class="val-warn">Rewards declining</td></tr>
+    <tr><td>Mar 2026</td><td>0 MB</td><td>0</td><td>0</td><td>29,361 CC</td><td class="val-warn">Rewards declining</td></tr>
+  </table>
+
+  <div class="highlight">
+    <p><strong>Pattern:</strong> Arkhia is a "passive validator" — running the faucet (proving liveness) and earning validator rewards, but not executing any application logic. Zero app rewards, minimal bandwidth (just the initial 1.2 MB minimum purchases). This matches 381 out of 865 validators on the network with the same profile.</p>
+  </div>
+</div>
+
+<!-- Section 3: Network Comparison -->
+<div class="section-title">3. Where Arkhia Stands in the Network</div>
+<div class="card">
+  <h2>Rankings</h2>
+  <table>
+    <tr><th>Metric</th><th>Arkhia</th><th>Rank</th><th>Network Median</th><th>Top Validator</th></tr>
+    <tr>
+      <td>Validator Rewards (all-time)</td>
+      <td>1,018,816 CC</td>
+      <td>#482 of 865</td>
+      <td>~1M CC</td>
+      <td>validator_DFNS: 88,869 rounds collected</td>
+    </tr>
+    <tr>
+      <td>Bandwidth Purchased</td>
+      <td>2.4 MB</td>
+      <td>#400 of 865</td>
+      <td>~2.4 MB</td>
+      <td>cantonloop-mainnet-1: 838 GB</td>
+    </tr>
+    <tr>
+      <td>App Rewards</td>
+      <td>0 CC</td>
+      <td>N/A</td>
+      <td>0 CC</td>
+      <td>Cumberland-GasStation-1: 1.1B CC</td>
+    </tr>
+    <tr>
+      <td>Liveness</td>
+      <td>99.91%</td>
+      <td>Top tier</td>
+      <td>~99%</td>
+      <td>validator_DFNS: 99.99%</td>
+    </tr>
+    <tr>
+      <td>CC Balance</td>
+      <td>214,967 CC</td>
+      <td>Mid-range</td>
+      <td>~200K CC</td>
+      <td>twmain-kms-01: 1.6B CC</td>
+    </tr>
+  </table>
+
+  <h2>Peer Comparison (validators that joined ~Sep 2025)</h2>
+  <p>Arkhia's rewards are declining month-over-month (301K → 257K → 159K → 42K → 29K). This is consistent with the reward curve — as more validators join, per-validator rewards decrease. The declining trend is network-wide, not Arkhia-specific.</p>
+</div>
+
+<!-- Section 4: Venn Diagram Verification -->
+<div class="section-title">4. Endpoint Data Verification (Venn Diagram Double-Check)</div>
+<div class="card">
+  <h2>What We Verified from Actual Payloads</h2>
+  <p>Cross-referencing the SV vs Validator Venn diagram against real API responses collected from PROD.</p>
+
+  <h3>SV-Only Endpoints (Scan API) — Confirmed Payloads</h3>
+  <table>
+    <tr><th>Endpoint</th><th>What It Returns</th><th>Verified</th></tr>
+    <tr>
+      <td><code>GET /v0/dso</code></td>
+      <td>Full DSO governance state: sv_node_states, amulet_rules (pricing, fees), dso_rules (extraTrafficPrice=$60/MB, readVsWriteScalingFactor=4), voting_threshold, latest_mining_round</td>
+      <td class="val-good">Yes — scan.v0.dso.json (full payload)</td>
+    </tr>
+    <tr>
+      <td><code>POST /v0/round-party-totals</code></td>
+      <td>Per-validator per-round: cumulative traffic, CC spent, purchases, app_rewards, validator_rewards. <strong>This is the new v3 data source.</strong></td>
+      <td class="val-good">Yes — 22 monthly snapshots collected</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/admin/validator/licenses</code></td>
+      <td>All 932 validator licenses with party IDs, sponsors, faucet state</td>
+      <td class="val-good">Yes — scan.v0.admin_validator_licenses.json</td>
+    </tr>
+    <tr>
+      <td><code>POST /v0/holdings/summary</code></td>
+      <td>Any validator's CC balance: unlocked, locked, holding fees. Can query ANY party.</td>
+      <td class="val-good">Yes — Arkhia: 214,883 CC unlocked</td>
+    </tr>
+    <tr>
+      <td><code>POST /v2/updates</code></td>
+      <td>Full network event stream: transfers, traffic purchases, governance actions. Paginated (200 events/page). All template types visible are Splice system contracts.</td>
+      <td class="val-good">Yes — v2.updates (BuyMemberTraffic, AmuletRules_Transfer, etc.)</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/top-validators-by-validator-faucets</code></td>
+      <td>Faucet leaderboard: rounds collected, missed, first/last round per validator. Top 100 returned.</td>
+      <td class="val-good">Yes — 100 validators, Arkhia: 24,413 collected / 21 missed</td>
+    </tr>
+    <tr>
+      <td><code>POST /v0/round-totals</code></td>
+      <td>Per-round: total app_rewards, validator_rewards, cumulative totals, effective_at timestamp</td>
+      <td class="val-good">Yes — tested on QA, works on PROD</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/amulet-price-votes</code></td>
+      <td>SV price votes for the amulet price</td>
+      <td class="val-good">Yes — scan.v0.amulet_price_votes.json</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/dso-sequencers</code></td>
+      <td>Sequencer topology: which SVs run sequencers, domain IDs</td>
+      <td class="val-good">Yes — scan.v0.dso_sequencers.json</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/state/acs</code></td>
+      <td>Active contract set snapshot: FaucetCoupons (56), MemberTraffic (33), Licenses (4), Amulets (4), FeaturedAppRights (2), AnsRules (1)</td>
+      <td class="val-good">Yes — scan.v0.state_acs.json</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/ans-entries</code></td>
+      <td>Name service directory (human-readable names → party IDs)</td>
+      <td class="val-good">Yes — Arkhia has no ANS name registered</td>
+    </tr>
+    <tr>
+      <td><code>GET /v0/domains/.../traffic-status</code></td>
+      <td>Per-validator consumed vs purchased bandwidth (total_consumed, total_limit, total_purchased)</td>
+      <td class="val-good">Yes — Arkhia: 0 consumed / 1.2M limit</td>
+    </tr>
+  </table>
+
+  <h3>Validator Wallet API (Auth0-gated) — Confirmed Payloads</h3>
+  <table>
+    <tr><th>Endpoint</th><th>What It Returns</th><th>Arkhia Data</th></tr>
+    <tr>
+      <td><code>wallet.balance</code></td>
+      <td>Effective unlocked/locked qty, holding fees, current round</td>
+      <td>214,967 CC unlocked, round 88098</td>
+    </tr>
+    <tr>
+      <td><code>wallet.transactions</code></td>
+      <td>Full transaction history with <strong>amulet_price per tx</strong>, sender/receiver amounts, template choices, rewards used. 100 txs in sample.</td>
+      <td>100 transfers, all WalletAppInstall_ExecuteBatch (auto reward collection), 335 CC sent total in sample window</td>
+    </tr>
+    <tr>
+      <td><code>wallet.amulets</code></td>
+      <td>Individual Amulet contract details: initialAmount, createdAt round, ratePerRound (holding fee rate)</td>
+      <td>1 amulet: 214,967 CC created at round 88098</td>
+    </tr>
+    <tr>
+      <td><code>wallet.liveness_activity_records</code></td>
+      <td>Recent faucet coupon submissions with round numbers and timestamps</td>
+      <td>2 records: rounds 88096, 88097 (~10 min apart)</td>
+    </tr>
+    <tr>
+      <td><code>wallet.sv_reward_coupons</code></td>
+      <td>SV reward coupons (only for SVs)</td>
+      <td class="val-neutral">Empty — Arkhia is not an SV</td>
+    </tr>
+    <tr>
+      <td><code>wallet.app_reward_coupons</code></td>
+      <td>App reward coupons for running applications</td>
+      <td class="val-neutral">Empty — no apps running</td>
+    </tr>
+    <tr>
+      <td><code>wallet.validator_reward_coupons</code></td>
+      <td>Validator reward coupons (pending collection)</td>
+      <td class="val-neutral">Empty at snapshot time (already collected)</td>
+    </tr>
+    <tr>
+      <td><code>wallet.subscriptions</code></td>
+      <td>Active app subscriptions</td>
+      <td class="val-neutral">Empty — no subscriptions</td>
+    </tr>
+    <tr>
+      <td><code>wallet.app_payment_requests</code></td>
+      <td>Pending app payment requests</td>
+      <td class="val-neutral">Empty</td>
+    </tr>
+    <tr>
+      <td><code>wallet.accepted_transfer_offers</code></td>
+      <td>Accepted inbound transfer offers</td>
+      <td class="val-neutral">Empty</td>
+    </tr>
+  </table>
+
+  <h3>What NEITHER Can See (confirmed)</h3>
+  <table>
+    <tr><th>Data Type</th><th>Why Invisible</th></tr>
+    <tr><td>Private smart contracts (tokenization, bilateral trades)</td><td>Only parties to the contract can see it. Scan API only indexes Splice system contracts.</td></tr>
+    <tr><td>Contract payloads for private workflows</td><td>End-to-end encrypted between counterparties. Even the sequencer only sees encrypted bytes.</td></tr>
+    <tr><td>Actual tokenized asset details (Hashnote, Fairmint, etc.)</td><td>These run on Daml Finance contracts that are completely private. Only the bandwidth purchase (BuyMemberTraffic) is visible.</td></tr>
+  </table>
+
+  <div class="highlight">
+    <p><strong>Venn Diagram Accuracy:</strong> The diagram is correct. One addition worth noting: the <code>round-party-totals</code> endpoint (discovered in v3) gives the SV side significantly more per-validator data than originally mapped — cumulative bandwidth, CC spent, app rewards, and validator rewards per validator per round, without needing the Wallet API.</p>
+  </div>
+</div>
+
+<!-- Section 5: Assessment -->
+<div class="section-title">5. Assessment & Key Takeaways</div>
+<div class="card">
+  <h2>Arkhia's Current Role on Canton</h2>
+  <ul>
+    <li><strong>Operational status:</strong> Healthy. 99.91% liveness, wallet active, collecting validator rewards every round.</li>
+    <li><strong>Activity level:</strong> Passive. Zero app rewards, zero application activity, only 2 bandwidth purchases (both minimum 1.2 MB). All 100 wallet transactions are automated reward-collection operations (WalletAppInstall_ExecuteBatch).</li>
+    <li><strong>Network position:</strong> Middle of the pack (#482 of 865). Among 381 validators with an identical profile (low BW, no app rewards). This is the "baseline validator" — running infrastructure but not building on it.</li>
+    <li><strong>Declining rewards:</strong> From 301K CC/month (Oct 2025) to 29K CC/month (Mar 2026) — a 90% drop in 5 months. This is a network-wide effect as more validators share the reward pool, not Arkhia-specific.</li>
+  </ul>
+
+  <h2>What Arkhia is NOT Doing (Compared to Top Validators)</h2>
+  <table>
+    <tr><th>Capability</th><th>Top Validators</th><th>Arkhia</th></tr>
+    <tr><td>Running applications</td><td>Cumberland: 1.1B CC app rewards (DeFi gas station)</td><td>0 app rewards</td></tr>
+    <tr><td>Hosting wallets/users</td><td>cantonloop: 838 GB bandwidth (wallet hosting)</td><td>2.4 MB bandwidth</td></tr>
+    <tr><td>Processing tokenization</td><td>Fairmint: 123 GB (RWA tokenization)</td><td>No tokenization activity</td></tr>
+    <tr><td>Providing infrastructure</td><td>pixelplex: 285 GB (NaaS for multiple clients)</td><td>Single validator only</td></tr>
+    <tr><td>Analytics/Data</td><td>the_tie: 198 GB (data analytics)</td><td>No data product</td></tr>
+    <tr><td>ANS registration</td><td>Most active validators have names</td><td>Not registered</td></tr>
+    <tr><td>Featured App</td><td>2 validators have featured app rights</td><td>No featured app right</td></tr>
+  </table>
+
+  <h2>What the Scan Tool Reveals vs What We'd Need</h2>
+  <p>For an SV upgrade proposal, the Scan API (SV-level access) gives us everything we need to benchmark Arkhia against the network. The Wallet API adds per-transaction detail and amulet_price history, but the strategic picture is fully visible through Scan alone:</p>
+  <ul>
+    <li>We can see every validator's bandwidth, rewards, and liveness</li>
+    <li>We can categorize validators by business type and track growth</li>
+    <li>We can identify gaps in the ecosystem (e.g., no developer API/RPC provider among current SVs)</li>
+    <li>We <strong>cannot</strong> see private contract details — but bandwidth is a reliable proxy for activity volume</li>
+  </ul>
+</div>
+
+</body>
+</html>

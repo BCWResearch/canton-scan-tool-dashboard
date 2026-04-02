@@ -1,0 +1,488 @@
+{
+  "scanned_pages": 30,
+  "total_transfers": 1246,
+  "top_senders": [
+    {
+      "party": "Five-North-1::122047310b9462044cc8f83cde8a780effb1695d3ade5488f25e338c9c358cf5cd59",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "digitalasset-validator1-1::1220be15572b99a937c4bf650bddde605be71a47424714c5363b6c9949c05c85ddd0",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "digitalasset-splitwell-1::1220e7736932394a166d912db414c9f1fa0261ef69c2beec12beaa25f9b4749e4985",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Digital-Asset-2::1220e1d974b855ce9e62085feb6231940eba03244fe6edd0f5bc0101d5efde7e2d81",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Global-Synchronizer-Foundation::12200f6365c0910d13ca503fcde1e602b210a56bf1e814fa2650aa41adfed0a7c595",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Tradeweb-Markets-1::1220b678bd83e31494de27d360c4b45a11c9ec75a1f878f64d13714725f0681cd052",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "C7-Technology-Services-Limited::12207472831c2dbadd315d1f1d276a47587d5e48243fb63c0d031b66c33ba2e8e4f6",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "C7-validator-1::122070e844a816c748092c9a3e1d585f855e6c2b57c8576d7ea442a9033b29d5175a",
+      "count": 38,
+      "pct": 3.05
+    },
+    {
+      "party": "GSF-validator-1::1220224995ee62e3176d395b1ae1fd95af8132b1da754e20af24e1c73074d936dced",
+      "count": 38,
+      "pct": 3.05
+    },
+    {
+      "party": "GSF-validator-2::1220751ddfe502dc3f1a70169fcfa72db31c3c7b82e6fcb6dce2a15ada29f9e7f136",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "DFNS-validator-1::122059418ab9554c27403638dae414c1c679de1a715c207f897ddf4f23efa58ca688",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "dteamtech-validator-1::12206687fb7c461914ce494f0b76cb1d48cc971194a008b9bf2f10dd98fbdf4c92e1",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "MPC-Holding-Inc::12200a154afee0ada3b0cc9139e4356187d8c62747f2a9584b1893a47280f31a5ce1",
+      "count": 36,
+      "pct": 2.89
+    },
+    {
+      "party": "M1-validator-1::1220e3a1d3f58d914fc43bdd9901738a868f71cb7503171cf91706cb5faab36da82f",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "palladium-wallet-1::122063b2fc9da6fcb21f7546d81e0f19db06229f487f66c6bcabb52c2aecc45b4f47",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "dfnstest1::122060195c0add31a2b3a57292a7a8f033c88c98b1ae8e36e6610e3b0e0b41aeeb6d",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "Ubyx-validator-1::1220b0760a1c85476891236f48fd5d312258d8880a47146793c460c6469cd4e3953c",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "DigitalAsset-Wallet-1::12206ee6dab97f274aef758bd0f3eea466e1e80daab8b0169fbd0ce2b872453e8fa1",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "Enigma-validator-1::1220b960048fe8c2f52bb956d650c22fa65ac28809baba7f44f71b58a03b4fdce947",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "node101-validator-1::1220279093c692b253b93b4adcc684f14761641c824d47463da0e06e4f5ef7f3375f",
+      "count": 31,
+      "pct": 2.49
+    },
+    {
+      "party": "ZodiaCustody-validator-1::12204cf8a8b4895719bfc7341986bb75e8600d18639faa1e8b0160113fe679146e30",
+      "count": 31,
+      "pct": 2.49
+    },
+    {
+      "party": "Proof-Group-1::1220de952dc8ff191bbcc4c03eef66e5ff6b701fe45dec4cfdae831fcad4f381fbb0",
+      "count": 30,
+      "pct": 2.41
+    },
+    {
+      "party": "Republic-validator-1::1220616e31d8341e64cc4f99a8ce503c987c27db760b6bd15fc7a0fd9f172db39ef7",
+      "count": 29,
+      "pct": 2.33
+    },
+    {
+      "party": "n1stake-testnetValidator-1::122022c2563de54ada16a2b43d11bdc2986963b217fb738fac99e3a4d6b491373d53",
+      "count": 29,
+      "pct": 2.33
+    },
+    {
+      "party": "DigitalAsset-Pool-002::12204d27cf18448f82c936e9c7a641a2aa6e96e76ce2022665da8e1c05e5d2507e2d",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "DigitalAsset-Pool-001::1220f36652a7487f93853ac8dcc7ed9e64c32c7caebf8c715e83c8581dba855a37ca",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "DigitalAsset-Pool-003::12204c2cb0b68afc6a64e60bde62f03c8a512923cb5fadf303aaf9dcb8761dafae5d",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "digitalasset-utility-1::12202679f2bbe57d8cba9ef3cee847ac8239df0877105ab1f01a77d47477fdce1204",
+      "count": 26,
+      "pct": 2.09
+    },
+    {
+      "party": "circle-validator-1::122091b8a88936509e971d524e7b7b16195f8811d019a117c6ff83f8445d6c5923ef",
+      "count": 24,
+      "pct": 1.93
+    },
+    {
+      "party": "Liberty-City-Ventures-1::1220886d08d159bb4313660108ce1f2db8e85aecc593bf72c5c160934fa24bae6bee",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "brale-prodtestnet-1::122056ed5f1222640cfab6d23b22e7e91446a72a5b226e0e8133f22687795228780a",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "Orb-1-LP-1::12200bd82d036ba126f37c4c1def97e6896d6d071a9d74bb7b75309139009c8cf888",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "send-test-cantonwallet-1::1220f760618f6be9b6ece0810f5192c763552b47d21fec6a60c58f73b368a1656135",
+      "count": 22,
+      "pct": 1.77
+    },
+    {
+      "party": "figment-testnetvalidator-1::1220f232b5df71cbef84188ae74a78d364ed4ac2ea0a79a8dce6fd4543a5c8c50d6b",
+      "count": 22,
+      "pct": 1.77
+    },
+    {
+      "party": "Cumberland-1::12204edca81282bc1728db794706ab1d9fdbaa40498ea289194ea1c29114cf881515",
+      "count": 20,
+      "pct": 1.61
+    },
+    {
+      "party": "nodefortress-finance-1::12201a5924a4caf682f54a9f72dbe9e6dcb8a5009d8df77c375d71b3311a10cafb15",
+      "count": 18,
+      "pct": 1.44
+    },
+    {
+      "party": "twtest-novaprime-1::1220f922ae458564bfdd495a5935ea88f6843a5e53d2a7319203347f10af5c5951de",
+      "count": 17,
+      "pct": 1.36
+    },
+    {
+      "party": "Cumberland-2::1220fb6f0655f941919d9cecd817df7c22bf5a7a18bca55542f93fe4f9b4727f145a",
+      "count": 16,
+      "pct": 1.28
+    },
+    {
+      "party": "franklintempleton-testnet-1::12206c93980d9f9ebfa63ec29afe0f55555eb15476a178748adc5c113ba75b33a4de",
+      "count": 15,
+      "pct": 1.2
+    },
+    {
+      "party": "mse-maintest-1::12208fe332406b009575ffa0114bb390ea9c1d5aab5ffac4ee7b0dca5f9c085d2243",
+      "count": 14,
+      "pct": 1.12
+    },
+    {
+      "party": "coinage_x_daic-validator-1::122050044351c8f6823f40dc86e1ade8e6ce82aa5e43f111875acfaaef956605dfdd",
+      "count": 14,
+      "pct": 1.12
+    },
+    {
+      "party": "Cumberland-DenexSweep-1::1220fa1c30ee4c0c19ad4ed863cc763d94b506ef72a75456473159161719edcbb4e0",
+      "count": 12,
+      "pct": 0.96
+    },
+    {
+      "party": "Cumberland-DRWS-1::12209d887b76480848434826589f69cb2ca46a670bc948fbc75bccfe933b78f2dd94",
+      "count": 11,
+      "pct": 0.88
+    },
+    {
+      "party": "HLTF-tstValidator-2::1220860a9b5af3c17af8b3459db615543ffcce8f511d6931fcf3a051a034dc486d24",
+      "count": 10,
+      "pct": 0.8
+    },
+    {
+      "party": "Cumberland-GasStation-1::12201c65fa0bf0bfc522a1ec0e63e66e57c3880544b8d7523dd7d2c2a7608dda98d6",
+      "count": 8,
+      "pct": 0.64
+    },
+    {
+      "party": "Piconbello-Validator-1::122026efa8102f8603e5425a4da4847cd031d0745667cd4f5aea7a60482e10deacb2",
+      "count": 3,
+      "pct": 0.24
+    },
+    {
+      "party": "twinstake-testnet-1::12202501a50472df620b636dc2aad41da4e8a58bf0c1ddffda226f73e4aef4cbe996",
+      "count": 2,
+      "pct": 0.16
+    },
+    {
+      "party": "BitSafe-validator-1::1220c6fc2e729dd1e4171702d2871841bb660a6d2ffa8d8b5bfe7415c9bc3d8cf362",
+      "count": 1,
+      "pct": 0.08
+    }
+  ],
+  "top_providers": [
+    {
+      "party": "Five-North-1::122047310b9462044cc8f83cde8a780effb1695d3ade5488f25e338c9c358cf5cd59",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "digitalasset-validator1-1::1220be15572b99a937c4bf650bddde605be71a47424714c5363b6c9949c05c85ddd0",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "digitalasset-splitwell-1::1220e7736932394a166d912db414c9f1fa0261ef69c2beec12beaa25f9b4749e4985",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Digital-Asset-2::1220e1d974b855ce9e62085feb6231940eba03244fe6edd0f5bc0101d5efde7e2d81",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Global-Synchronizer-Foundation::12200f6365c0910d13ca503fcde1e602b210a56bf1e814fa2650aa41adfed0a7c595",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "Tradeweb-Markets-1::1220b678bd83e31494de27d360c4b45a11c9ec75a1f878f64d13714725f0681cd052",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "C7-Technology-Services-Limited::12207472831c2dbadd315d1f1d276a47587d5e48243fb63c0d031b66c33ba2e8e4f6",
+      "count": 39,
+      "pct": 3.13
+    },
+    {
+      "party": "C7-validator-1::122070e844a816c748092c9a3e1d585f855e6c2b57c8576d7ea442a9033b29d5175a",
+      "count": 38,
+      "pct": 3.05
+    },
+    {
+      "party": "GSF-validator-1::1220224995ee62e3176d395b1ae1fd95af8132b1da754e20af24e1c73074d936dced",
+      "count": 38,
+      "pct": 3.05
+    },
+    {
+      "party": "GSF-validator-2::1220751ddfe502dc3f1a70169fcfa72db31c3c7b82e6fcb6dce2a15ada29f9e7f136",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "DFNS-validator-1::122059418ab9554c27403638dae414c1c679de1a715c207f897ddf4f23efa58ca688",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "dteamtech-validator-1::12206687fb7c461914ce494f0b76cb1d48cc971194a008b9bf2f10dd98fbdf4c92e1",
+      "count": 37,
+      "pct": 2.97
+    },
+    {
+      "party": "MPC-Holding-Inc::12200a154afee0ada3b0cc9139e4356187d8c62747f2a9584b1893a47280f31a5ce1",
+      "count": 36,
+      "pct": 2.89
+    },
+    {
+      "party": "M1-validator-1::1220e3a1d3f58d914fc43bdd9901738a868f71cb7503171cf91706cb5faab36da82f",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "palladium-wallet-1::122063b2fc9da6fcb21f7546d81e0f19db06229f487f66c6bcabb52c2aecc45b4f47",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "dfnstest1::122060195c0add31a2b3a57292a7a8f033c88c98b1ae8e36e6610e3b0e0b41aeeb6d",
+      "count": 33,
+      "pct": 2.65
+    },
+    {
+      "party": "Ubyx-validator-1::1220b0760a1c85476891236f48fd5d312258d8880a47146793c460c6469cd4e3953c",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "DigitalAsset-Wallet-1::12206ee6dab97f274aef758bd0f3eea466e1e80daab8b0169fbd0ce2b872453e8fa1",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "Enigma-validator-1::1220b960048fe8c2f52bb956d650c22fa65ac28809baba7f44f71b58a03b4fdce947",
+      "count": 32,
+      "pct": 2.57
+    },
+    {
+      "party": "node101-validator-1::1220279093c692b253b93b4adcc684f14761641c824d47463da0e06e4f5ef7f3375f",
+      "count": 31,
+      "pct": 2.49
+    },
+    {
+      "party": "ZodiaCustody-validator-1::12204cf8a8b4895719bfc7341986bb75e8600d18639faa1e8b0160113fe679146e30",
+      "count": 31,
+      "pct": 2.49
+    },
+    {
+      "party": "Proof-Group-1::1220de952dc8ff191bbcc4c03eef66e5ff6b701fe45dec4cfdae831fcad4f381fbb0",
+      "count": 30,
+      "pct": 2.41
+    },
+    {
+      "party": "Republic-validator-1::1220616e31d8341e64cc4f99a8ce503c987c27db760b6bd15fc7a0fd9f172db39ef7",
+      "count": 29,
+      "pct": 2.33
+    },
+    {
+      "party": "n1stake-testnetValidator-1::122022c2563de54ada16a2b43d11bdc2986963b217fb738fac99e3a4d6b491373d53",
+      "count": 29,
+      "pct": 2.33
+    },
+    {
+      "party": "DigitalAsset-Pool-002::12204d27cf18448f82c936e9c7a641a2aa6e96e76ce2022665da8e1c05e5d2507e2d",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "DigitalAsset-Pool-001::1220f36652a7487f93853ac8dcc7ed9e64c32c7caebf8c715e83c8581dba855a37ca",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "DigitalAsset-Pool-003::12204c2cb0b68afc6a64e60bde62f03c8a512923cb5fadf303aaf9dcb8761dafae5d",
+      "count": 27,
+      "pct": 2.17
+    },
+    {
+      "party": "digitalasset-utility-1::12202679f2bbe57d8cba9ef3cee847ac8239df0877105ab1f01a77d47477fdce1204",
+      "count": 26,
+      "pct": 2.09
+    },
+    {
+      "party": "circle-validator-1::122091b8a88936509e971d524e7b7b16195f8811d019a117c6ff83f8445d6c5923ef",
+      "count": 24,
+      "pct": 1.93
+    },
+    {
+      "party": "Liberty-City-Ventures-1::1220886d08d159bb4313660108ce1f2db8e85aecc593bf72c5c160934fa24bae6bee",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "brale-prodtestnet-1::122056ed5f1222640cfab6d23b22e7e91446a72a5b226e0e8133f22687795228780a",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "Orb-1-LP-1::12200bd82d036ba126f37c4c1def97e6896d6d071a9d74bb7b75309139009c8cf888",
+      "count": 23,
+      "pct": 1.85
+    },
+    {
+      "party": "send-test-cantonwallet-1::1220f760618f6be9b6ece0810f5192c763552b47d21fec6a60c58f73b368a1656135",
+      "count": 22,
+      "pct": 1.77
+    },
+    {
+      "party": "figment-testnetvalidator-1::1220f232b5df71cbef84188ae74a78d364ed4ac2ea0a79a8dce6fd4543a5c8c50d6b",
+      "count": 22,
+      "pct": 1.77
+    },
+    {
+      "party": "Cumberland-1::12204edca81282bc1728db794706ab1d9fdbaa40498ea289194ea1c29114cf881515",
+      "count": 20,
+      "pct": 1.61
+    },
+    {
+      "party": "nodefortress-finance-1::12201a5924a4caf682f54a9f72dbe9e6dcb8a5009d8df77c375d71b3311a10cafb15",
+      "count": 18,
+      "pct": 1.44
+    },
+    {
+      "party": "twtest-novaprime-1::1220f922ae458564bfdd495a5935ea88f6843a5e53d2a7319203347f10af5c5951de",
+      "count": 17,
+      "pct": 1.36
+    },
+    {
+      "party": "Cumberland-2::1220fb6f0655f941919d9cecd817df7c22bf5a7a18bca55542f93fe4f9b4727f145a",
+      "count": 16,
+      "pct": 1.28
+    },
+    {
+      "party": "franklintempleton-testnet-1::12206c93980d9f9ebfa63ec29afe0f55555eb15476a178748adc5c113ba75b33a4de",
+      "count": 15,
+      "pct": 1.2
+    },
+    {
+      "party": "mse-maintest-1::12208fe332406b009575ffa0114bb390ea9c1d5aab5ffac4ee7b0dca5f9c085d2243",
+      "count": 14,
+      "pct": 1.12
+    },
+    {
+      "party": "coinage_x_daic-validator-1::122050044351c8f6823f40dc86e1ade8e6ce82aa5e43f111875acfaaef956605dfdd",
+      "count": 14,
+      "pct": 1.12
+    },
+    {
+      "party": "Cumberland-DenexSweep-1::1220fa1c30ee4c0c19ad4ed863cc763d94b506ef72a75456473159161719edcbb4e0",
+      "count": 12,
+      "pct": 0.96
+    },
+    {
+      "party": "Cumberland-DRWS-1::12209d887b76480848434826589f69cb2ca46a670bc948fbc75bccfe933b78f2dd94",
+      "count": 11,
+      "pct": 0.88
+    },
+    {
+      "party": "HLTF-tstValidator-2::1220860a9b5af3c17af8b3459db615543ffcce8f511d6931fcf3a051a034dc486d24",
+      "count": 10,
+      "pct": 0.8
+    },
+    {
+      "party": "Cumberland-GasStation-1::12201c65fa0bf0bfc522a1ec0e63e66e57c3880544b8d7523dd7d2c2a7608dda98d6",
+      "count": 8,
+      "pct": 0.64
+    },
+    {
+      "party": "Piconbello-Validator-1::122026efa8102f8603e5425a4da4847cd031d0745667cd4f5aea7a60482e10deacb2",
+      "count": 3,
+      "pct": 0.24
+    },
+    {
+      "party": "twinstake-testnet-1::12202501a50472df620b636dc2aad41da4e8a58bf0c1ddffda226f73e4aef4cbe996",
+      "count": 2,
+      "pct": 0.16
+    },
+    {
+      "party": "BitSafe-validator-1::1220c6fc2e729dd1e4171702d2871841bb660a6d2ffa8d8b5bfe7415c9bc3d8cf362",
+      "count": 1,
+      "pct": 0.08
+    }
+  ]
+}

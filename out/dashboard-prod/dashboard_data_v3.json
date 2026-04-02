@@ -1,0 +1,949 @@
+{
+  "generated": "2026-03-25",
+  "version": 3,
+  "months": [
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "bandwidth_mb_by_month": {
+    "2024-06": 15.6,
+    "2024-07": 49.1,
+    "2024-08": 1241.7,
+    "2024-09": 2033.2,
+    "2024-10": 2031.7,
+    "2024-11": 595.5,
+    "2024-12": 1558.9,
+    "2025-01": 3749.1,
+    "2025-02": 4759.5,
+    "2025-03": 9136.1,
+    "2025-04": 20325.2,
+    "2025-05": 47988.4,
+    "2025-06": 103671.7,
+    "2025-07": 153065.4,
+    "2025-08": 152009.0,
+    "2025-09": 153255.4,
+    "2025-10": 309286.1,
+    "2025-11": 573912.9,
+    "2025-12": 350273.3,
+    "2026-01": 792458.4,
+    "2026-02": 1095764.9,
+    "2026-03": 1127412.3
+  },
+  "bandwidth_gb_by_month": {
+    "2024-06": 0.0,
+    "2024-07": 0.0,
+    "2024-08": 1.2,
+    "2024-09": 2.0,
+    "2024-10": 2.0,
+    "2024-11": 0.6,
+    "2024-12": 1.6,
+    "2025-01": 3.7,
+    "2025-02": 4.8,
+    "2025-03": 9.1,
+    "2025-04": 20.3,
+    "2025-05": 48.0,
+    "2025-06": 103.7,
+    "2025-07": 153.1,
+    "2025-08": 152.0,
+    "2025-09": 153.3,
+    "2025-10": 309.3,
+    "2025-11": 573.9,
+    "2025-12": 350.3,
+    "2026-01": 792.5,
+    "2026-02": 1095.8,
+    "2026-03": 1127.4
+  },
+  "bandwidth_by_category_month": {
+    "2024-06": {
+      "Other": 12.4,
+      "Infrastructure/NaaS": 2.0,
+      "Tokenization/RWA": 1.2
+    },
+    "2024-07": {
+      "Other": 45.5,
+      "Data/Analytics": 3.6
+    },
+    "2024-08": {
+      "Other": 1239.3,
+      "Wallet": 1.2,
+      "Tokenization/RWA": 1.2
+    },
+    "2024-09": {
+      "Other": 2028.8,
+      "Infrastructure/NaaS": 2.0,
+      "Wallet": 2.4
+    },
+    "2024-10": {
+      "Other": 2022.5,
+      "Infrastructure/NaaS": 2.0,
+      "Wallet": 4.8,
+      "Data/Analytics": 1.2,
+      "Tokenization/RWA": 1.2
+    },
+    "2024-11": {
+      "Other": 595.5
+    },
+    "2024-12": {
+      "Other": 337.2,
+      "DeFi/DEX": 1206.2,
+      "Wallet": 13.2,
+      "Data/Analytics": 1.2,
+      "Tokenization/RWA": 1.2
+    },
+    "2025-01": {
+      "Other": 132.8,
+      "Data/Analytics": 1.2,
+      "DeFi/DEX": 2731.2,
+      "Infrastructure/NaaS": 883.9
+    },
+    "2025-02": {
+      "Other": 277.6,
+      "DeFi/DEX": 1708.2,
+      "Infrastructure/NaaS": 2771.7,
+      "Data/Analytics": 2.0
+    },
+    "2025-03": {
+      "Other": 642.3,
+      "Data/Analytics": 3.2,
+      "DeFi/DEX": 3733.8,
+      "Infrastructure/NaaS": 4754.7,
+      "Tokenization/RWA": 2.0
+    },
+    "2025-04": {
+      "Other": 1176.7,
+      "DeFi/DEX": 3816.8,
+      "Infrastructure/NaaS": 15325.4,
+      "Tokenization/RWA": 5.2,
+      "Data/Analytics": 1.2
+    },
+    "2025-05": {
+      "Other": 2153.4,
+      "Infrastructure/NaaS": 36800.8,
+      "Wallet": 2.4,
+      "Data/Analytics": 494.4,
+      "DeFi/DEX": 8500.6,
+      "Tokenization/RWA": 36.8
+    },
+    "2025-06": {
+      "Other": 4845.8,
+      "Infrastructure/NaaS": 77274.3,
+      "Wallet": 4.8,
+      "Data/Analytics": 4680.4,
+      "DeFi/DEX": 16696.5,
+      "Tokenization/RWA": 170.0
+    },
+    "2025-07": {
+      "Other": 7465.9,
+      "Data/Analytics": 4279.2,
+      "Infrastructure/NaaS": 121862.3,
+      "Wallet": 2.4,
+      "DeFi/DEX": 17693.3,
+      "Tokenization/RWA": 1762.3
+    },
+    "2025-08": {
+      "Other": 14832.5,
+      "Wallet": 7.2,
+      "Data/Analytics": 5568.0,
+      "DeFi/DEX": 18949.4,
+      "Infrastructure/NaaS": 107865.5,
+      "Tokenization/RWA": 4785.2,
+      "Exchange/Trading": 1.2
+    },
+    "2025-09": {
+      "Other": 15511.5,
+      "Infrastructure/NaaS": 94337.9,
+      "Wallet": 3707.9,
+      "DeFi/DEX": 23723.7,
+      "Tokenization/RWA": 5283.9,
+      "Data/Analytics": 10690.5
+    },
+    "2025-10": {
+      "Other": 30023.2,
+      "Infrastructure/NaaS": 101485.1,
+      "Wallet": 54265.2,
+      "Tokenization/RWA": 22401.5,
+      "Data/Analytics": 76188.0,
+      "DeFi/DEX": 24830.8,
+      "Exchange/Trading": 92.4
+    },
+    "2025-11": {
+      "Other": 67698.1,
+      "Data/Analytics": 123208.8,
+      "Infrastructure/NaaS": 148111.9,
+      "Wallet": 121664.7,
+      "DeFi/DEX": 6659.2,
+      "Tokenization/RWA": 106392.6,
+      "Exchange/Trading": 177.6
+    },
+    "2025-12": {
+      "Other": 38103.3,
+      "Data/Analytics": 29317.6,
+      "Infrastructure/NaaS": 96610.5,
+      "Wallet": 113315.7,
+      "Exchange/Trading": 21.6,
+      "DeFi/DEX": 38754.3,
+      "Tokenization/RWA": 34150.3
+    },
+    "2026-01": {
+      "Other": 41772.6,
+      "Data/Analytics": 10068.0,
+      "Infrastructure/NaaS": 159934.8,
+      "Exchange/Trading": 187544.4,
+      "Wallet": 215531.0,
+      "DeFi/DEX": 149806.3,
+      "Tokenization/RWA": 27801.4
+    },
+    "2026-02": {
+      "Other": 88057.5,
+      "Infrastructure/NaaS": 149899.3,
+      "Exchange/Trading": 371112.0,
+      "Wallet": 386738.2,
+      "Data/Analytics": 2122.4,
+      "DeFi/DEX": 77107.8,
+      "Tokenization/RWA": 20727.7
+    },
+    "2026-03": {
+      "Other": 136456.2,
+      "Exchange/Trading": 218482.2,
+      "Wallet": 547621.1,
+      "Data/Analytics": 1876.8,
+      "DeFi/DEX": 41327.0,
+      "Infrastructure/NaaS": 170226.6,
+      "Tokenization/RWA": 11422.5
+    }
+  },
+  "active_buyers_by_month": {
+    "2024-06": 11,
+    "2024-07": 2,
+    "2024-08": 5,
+    "2024-09": 6,
+    "2024-10": 19,
+    "2024-11": 6,
+    "2024-12": 25,
+    "2025-01": 10,
+    "2025-02": 11,
+    "2025-03": 16,
+    "2025-04": 19,
+    "2025-05": 71,
+    "2025-06": 134,
+    "2025-07": 88,
+    "2025-08": 128,
+    "2025-09": 174,
+    "2025-10": 135,
+    "2025-11": 173,
+    "2025-12": 542,
+    "2026-01": 185,
+    "2026-02": 194,
+    "2026-03": 196
+  },
+  "cc_spent_by_month": {
+    "2024-06": 52008.0,
+    "2024-07": 163699.0,
+    "2024-08": 4139749.0,
+    "2024-09": 6778600.0,
+    "2024-10": 6773623.0,
+    "2024-11": 1985533.0,
+    "2024-12": 5197491.0,
+    "2025-01": 16301449.0,
+    "2025-02": 57124360.0,
+    "2025-03": 29251861.0,
+    "2025-04": 24390271.0,
+    "2025-05": 57586087.0,
+    "2025-06": 124406025.0,
+    "2025-07": 183678502.0,
+    "2025-08": 182410724.0,
+    "2025-09": 149046522.0,
+    "2025-10": 162592357.0,
+    "2025-11": 297952086.0,
+    "2025-12": 249615377.0,
+    "2026-01": 329930034.0,
+    "2026-02": 394228743.0,
+    "2026-03": 441351396.0
+  },
+  "app_rewards_by_month": {
+    "2024-06": 0.0,
+    "2024-07": 3721038.0,
+    "2024-08": 251574286.0,
+    "2024-09": 344636936.0,
+    "2024-10": 417756484.0,
+    "2024-11": 355699600.0,
+    "2024-12": 292796738.0,
+    "2025-01": 209422237.0,
+    "2025-02": 131227138.0,
+    "2025-03": 128871723.0,
+    "2025-04": 142559190.0,
+    "2025-05": 226963184.0,
+    "2025-06": 219316590.0,
+    "2025-07": 232213650.0,
+    "2025-08": 292238363.0,
+    "2025-09": 313803253.0,
+    "2025-10": 402199968.0,
+    "2025-11": 379447456.0,
+    "2025-12": 498062963.0,
+    "2026-01": 464187227.0,
+    "2026-02": 349683353.0,
+    "2026-03": 329390264.0
+  },
+  "top_validators_bandwidth": [
+    {
+      "name": "cantonloop-mainnet-1",
+      "mb": 838179.22,
+      "cc_spent": 357894200.31,
+      "purchases": 23593,
+      "category": "Wallet"
+    },
+    {
+      "name": "temple-mainnet-1",
+      "mb": 604851.0,
+      "cc_spent": 232978052.18,
+      "purchases": 10151,
+      "category": "Exchange/Trading"
+    },
+    {
+      "name": "digitalasset_utility_validator_admin",
+      "mb": 584554.42,
+      "cc_spent": 628003365.83,
+      "purchases": 21484,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "cantor8-digik-1",
+      "mb": 302708.4,
+      "cc_spent": 122937957.12,
+      "purchases": 12872,
+      "category": "Wallet"
+    },
+    {
+      "name": "pixelplex-mainnet-3",
+      "mb": 285409.0,
+      "cc_spent": 120482180.97,
+      "purchases": 20341,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "openvector-mainnet-1",
+      "mb": 239949.2,
+      "cc_spent": 104628307.2,
+      "purchases": 18296,
+      "category": "DeFi/DEX"
+    },
+    {
+      "name": "send-cantonwallet-1",
+      "mb": 204288.91,
+      "cc_spent": 100869403.57,
+      "purchases": 14796,
+      "category": "Wallet"
+    },
+    {
+      "name": "the_tie_validator",
+      "mb": 198299.7,
+      "cc_spent": 109214717.36,
+      "purchases": 13707,
+      "category": "Data/Analytics"
+    },
+    {
+      "name": "Cantex-validator-1",
+      "mb": 172580.4,
+      "cc_spent": 63893447.09,
+      "purchases": 3026,
+      "category": "Exchange/Trading"
+    },
+    {
+      "name": "MPCH-BRONdvn-1",
+      "mb": 170947.7,
+      "cc_spent": 97659527.44,
+      "purchases": 111668,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "Cumberland-GasStation-1",
+      "mb": 132393.48,
+      "cc_spent": 163724619.39,
+      "purchases": 76337,
+      "category": "DeFi/DEX"
+    },
+    {
+      "name": "Fairmint-validator-1",
+      "mb": 123276.35,
+      "cc_spent": 62526024.72,
+      "purchases": 7994,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "ObsidianSystems-validator-2",
+      "mb": 116978.4,
+      "cc_spent": 57562321.58,
+      "purchases": 20663,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "cypherock-mainnet-1",
+      "mb": 73585.6,
+      "cc_spent": 34849923.06,
+      "purchases": 7613,
+      "category": "Wallet"
+    },
+    {
+      "name": "iBTC-validator-1",
+      "mb": 71051.43,
+      "cc_spent": 41961220.07,
+      "purchases": 13527,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "HelloMoon-validator-1",
+      "mb": 63138.72,
+      "cc_spent": 24955983.3,
+      "purchases": 17972,
+      "category": "DeFi/DEX"
+    },
+    {
+      "name": "brale-prodmainnet-1",
+      "mb": 49173.49,
+      "cc_spent": 44551564.29,
+      "purchases": 8775,
+      "category": "Other"
+    },
+    {
+      "name": "alphadna-mainnet-1",
+      "mb": 39066.0,
+      "cc_spent": 14498016.91,
+      "purchases": 5347,
+      "category": "Other"
+    },
+    {
+      "name": "foundinalsunthy-mainnet-1",
+      "mb": 36235.2,
+      "cc_spent": 15525680.83,
+      "purchases": 3769,
+      "category": "Other"
+    },
+    {
+      "name": "TransferAgent-mainnet-1",
+      "mb": 34887.02,
+      "cc_spent": 25294914.17,
+      "purchases": 3241,
+      "category": "Other"
+    },
+    {
+      "name": "chata-main-2",
+      "mb": 33638.4,
+      "cc_spent": 25200153.1,
+      "purchases": 20630,
+      "category": "Data/Analytics"
+    },
+    {
+      "name": "noves-validator-1",
+      "mb": 27850.8,
+      "cc_spent": 14381697.13,
+      "purchases": 3855,
+      "category": "Data/Analytics"
+    },
+    {
+      "name": "validator_Hashnote",
+      "mb": 27498.0,
+      "cc_spent": 16254885.7,
+      "purchases": 7222,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "FinoaConsensusServices-validator-1",
+      "mb": 26473.06,
+      "cc_spent": 11542908.87,
+      "purchases": 6161,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "nethermind-angkor-1",
+      "mb": 24736.8,
+      "cc_spent": 10219744.78,
+      "purchases": 3597,
+      "category": "Infrastructure/NaaS"
+    }
+  ],
+  "top_validators_app_rewards": [
+    {
+      "name": "party-28dc4516-b5ca-44ff-86c7-2107e90a6807",
+      "app_rewards": 1997523004.28,
+      "category": "Other"
+    },
+    {
+      "name": "auth0_007c6643538f2eadd3e573dd05b9",
+      "app_rewards": 1400367911.75,
+      "category": "Other"
+    },
+    {
+      "name": "Cumberland-GasStation-1",
+      "app_rewards": 1057823949.1,
+      "category": "DeFi/DEX"
+    },
+    {
+      "name": "validator_Hashnote",
+      "app_rewards": 484531850.62,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "cantonloop-mainnet-1",
+      "app_rewards": 467067414.78,
+      "category": "Wallet"
+    },
+    {
+      "name": "Fairmint-validator-1",
+      "app_rewards": 343140784.32,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "MPCH-BRONdvn-1",
+      "app_rewards": 342985129.37,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "temple-mainnet-1",
+      "app_rewards": 224474514.99,
+      "category": "Exchange/Trading"
+    },
+    {
+      "name": "send-cantonwallet-1",
+      "app_rewards": 223733467.76,
+      "category": "Wallet"
+    },
+    {
+      "name": "the_tie_validator",
+      "app_rewards": 202247479.23,
+      "category": "Data/Analytics"
+    },
+    {
+      "name": "openvector-mainnet-1",
+      "app_rewards": 168499451.47,
+      "category": "DeFi/DEX"
+    },
+    {
+      "name": "proofgroup-validator-1",
+      "app_rewards": 166842061.82,
+      "category": "Other"
+    },
+    {
+      "name": "auth0_007c68129abae6733ca8b889162e",
+      "app_rewards": 166052861.72,
+      "category": "Other"
+    },
+    {
+      "name": "pixelplex-mainnet-3",
+      "app_rewards": 165914615.44,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "931f692d-21d7-4548-82b4-d0e1c6ec7736",
+      "app_rewards": 152628968.17,
+      "category": "Other"
+    },
+    {
+      "name": "IntellectEU-validator-1",
+      "app_rewards": 149641133.93,
+      "category": "Infrastructure/NaaS"
+    },
+    {
+      "name": "iBTC-validator-1",
+      "app_rewards": 135586655.05,
+      "category": "Tokenization/RWA"
+    },
+    {
+      "name": "CantonSwap",
+      "app_rewards": 127613470.16,
+      "category": "Other"
+    },
+    {
+      "name": "cantor8-digik-1",
+      "app_rewards": 111261012.87,
+      "category": "Wallet"
+    },
+    {
+      "name": "auxilary-1",
+      "app_rewards": 87910330.32,
+      "category": "Other"
+    },
+    {
+      "name": "cypherock-mainnet-1",
+      "app_rewards": 77444232.9,
+      "category": "Wallet"
+    },
+    {
+      "name": "Cantex-validator-1",
+      "app_rewards": 61600857.06,
+      "category": "Exchange/Trading"
+    },
+    {
+      "name": "cbtc-beneficiary",
+      "app_rewards": 46766238.44,
+      "category": "Other"
+    },
+    {
+      "name": "google-oauth2_007c106967619021219072829",
+      "app_rewards": 42454687.2,
+      "category": "Other"
+    },
+    {
+      "name": "foundinalsunthy-mainnet-1",
+      "app_rewards": 37905359.69,
+      "category": "Other"
+    }
+  ],
+  "category_totals_mb": {
+    "Wallet": 1442868.9,
+    "Infrastructure/NaaS": 1288142.4,
+    "Exchange/Trading": 777431.4,
+    "Other": 445818.2,
+    "DeFi/DEX": 437242.6,
+    "Data/Analytics": 268505.3,
+    "Tokenization/RWA": 234942.5
+  },
+  "category_totals_cc": {
+    "Infrastructure/NaaS": 965197402.0,
+    "Wallet": 625880123.0,
+    "Exchange/Trading": 296871499.0,
+    "DeFi/DEX": 294674666.0,
+    "Other": 236785376.0,
+    "Data/Analytics": 156052874.0,
+    "Tokenization/RWA": 126851219.0
+  },
+  "category_validator_count": {
+    "Other": 593,
+    "Infrastructure/NaaS": 76,
+    "Tokenization/RWA": 16,
+    "Wallet": 10,
+    "DeFi/DEX": 10,
+    "Data/Analytics": 8,
+    "Exchange/Trading": 2
+  },
+  "faucet_leaderboard": [
+    {
+      "name": "validator_DFNS",
+      "collected": 88869,
+      "missed": 10,
+      "reliability": 99.99
+    },
+    {
+      "name": "validator_GSF-1",
+      "collected": 88868,
+      "missed": 11,
+      "reliability": 99.99
+    },
+    {
+      "name": "SV-Nodeops-Limited",
+      "collected": 88853,
+      "missed": 26,
+      "reliability": 99.97
+    },
+    {
+      "name": "Cumberland-2",
+      "collected": 88844,
+      "missed": 35,
+      "reliability": 99.96
+    },
+    {
+      "name": "Digital-Asset-2",
+      "collected": 88835,
+      "missed": 44,
+      "reliability": 99.95
+    },
+    {
+      "name": "digitalasset_utility_validator_admin",
+      "collected": 88824,
+      "missed": 55,
+      "reliability": 99.94
+    },
+    {
+      "name": "Cumberland-1",
+      "collected": 88819,
+      "missed": 60,
+      "reliability": 99.93
+    },
+    {
+      "name": "validator_Broadridge",
+      "collected": 88802,
+      "missed": 77,
+      "reliability": 99.91
+    },
+    {
+      "name": "copper-mainnet-validator",
+      "collected": 88730,
+      "missed": 149,
+      "reliability": 99.83
+    },
+    {
+      "name": "tw-canton-main1",
+      "collected": 88683,
+      "missed": 196,
+      "reliability": 99.78
+    },
+    {
+      "name": "validator_validator_service_user",
+      "collected": 88659,
+      "missed": 219,
+      "reliability": 99.75
+    },
+    {
+      "name": "Global-Synchronizer-Foundation",
+      "collected": 88599,
+      "missed": 279,
+      "reliability": 99.69
+    },
+    {
+      "name": "the_tie_validator",
+      "collected": 88427,
+      "missed": 451,
+      "reliability": 99.49
+    },
+    {
+      "name": "Cumberland-Property-1",
+      "collected": 83958,
+      "missed": 99,
+      "reliability": 99.88
+    },
+    {
+      "name": "Cumberland-Hashnote-1",
+      "collected": 83878,
+      "missed": 11,
+      "reliability": 99.99
+    },
+    {
+      "name": "validator_Hashnote",
+      "collected": 82831,
+      "missed": 90,
+      "reliability": 99.89
+    },
+    {
+      "name": "Cumberland-Oracle-1",
+      "collected": 82058,
+      "missed": 738,
+      "reliability": 99.11
+    },
+    {
+      "name": "qcp-wallet-hosting-mainnet-1",
+      "collected": 81964,
+      "missed": 1327,
+      "reliability": 98.41
+    },
+    {
+      "name": "hydrax-validator-1",
+      "collected": 80540,
+      "missed": 233,
+      "reliability": 99.71
+    },
+    {
+      "name": "MPC-Holding-Inc",
+      "collected": 78798,
+      "missed": 147,
+      "reliability": 99.81
+    },
+    {
+      "name": "validator-gravityteam-1",
+      "collected": 77203,
+      "missed": 752,
+      "reliability": 99.04
+    },
+    {
+      "name": "TRIZEGroup-cantonMainnetValidator-1",
+      "collected": 76924,
+      "missed": 2057,
+      "reliability": 97.4
+    },
+    {
+      "name": "primroseCapital-walletHostingMainNet-1",
+      "collected": 75161,
+      "missed": 1050,
+      "reliability": 98.62
+    },
+    {
+      "name": "brale-prodmainnet-1",
+      "collected": 72650,
+      "missed": 542,
+      "reliability": 99.26
+    },
+    {
+      "name": "proofgroup-validator-1",
+      "collected": 72374,
+      "missed": 87,
+      "reliability": 99.88
+    },
+    {
+      "name": "Cumberland-DRWS-1",
+      "collected": 72087,
+      "missed": 15,
+      "reliability": 99.98
+    },
+    {
+      "name": "Orb-1-LP-1",
+      "collected": 70985,
+      "missed": 279,
+      "reliability": 99.61
+    },
+    {
+      "name": "Orb1LP-SVvalidator-2",
+      "collected": 70633,
+      "missed": 483,
+      "reliability": 99.32
+    },
+    {
+      "name": "Orb1LP-SVvalidator-1",
+      "collected": 70606,
+      "missed": 512,
+      "reliability": 99.28
+    },
+    {
+      "name": "validator-socgen-1",
+      "collected": 70422,
+      "missed": 157,
+      "reliability": 99.78
+    },
+    {
+      "name": "bitwave-finance-1",
+      "collected": 68525,
+      "missed": 104,
+      "reliability": 99.85
+    },
+    {
+      "name": "Tradeweb-Markets-1",
+      "collected": 67415,
+      "missed": 69,
+      "reliability": 99.9
+    },
+    {
+      "name": "validator-broadridge-1",
+      "collected": 67366,
+      "missed": 164,
+      "reliability": 99.76
+    },
+    {
+      "name": "Digital-Asset-1",
+      "collected": 67038,
+      "missed": 14,
+      "reliability": 99.98
+    },
+    {
+      "name": "Cumberland-DenexSweep-1",
+      "collected": 66614,
+      "missed": 14,
+      "reliability": 99.98
+    },
+    {
+      "name": "Cumberland-GasStation-1",
+      "collected": 66519,
+      "missed": 9,
+      "reliability": 99.99
+    },
+    {
+      "name": "TextureCapital-validator-1",
+      "collected": 64732,
+      "missed": 25,
+      "reliability": 99.96
+    },
+    {
+      "name": "svnodeops-validator-1",
+      "collected": 63207,
+      "missed": 3,
+      "reliability": 100.0
+    },
+    {
+      "name": "Lukka-Inc-prod-1",
+      "collected": 62105,
+      "missed": 18802,
+      "reliability": 76.76
+    },
+    {
+      "name": "xbto-validator-1",
+      "collected": 60807,
+      "missed": 59,
+      "reliability": 99.9
+    },
+    {
+      "name": "flowdesk-validator-1",
+      "collected": 60692,
+      "missed": 23,
+      "reliability": 99.96
+    },
+    {
+      "name": "C7-Technology-Services-Limited",
+      "collected": 60225,
+      "missed": 478,
+      "reliability": 99.21
+    },
+    {
+      "name": "C7-validator-1",
+      "collected": 59756,
+      "missed": 4,
+      "reliability": 99.99
+    },
+    {
+      "name": "chata-main-1",
+      "collected": 59386,
+      "missed": 55,
+      "reliability": 99.91
+    },
+    {
+      "name": "LCV-AppValidator-2",
+      "collected": 58744,
+      "missed": 144,
+      "reliability": 99.76
+    },
+    {
+      "name": "LCV-AppValidator-1",
+      "collected": 58742,
+      "missed": 147,
+      "reliability": 99.75
+    },
+    {
+      "name": "fivenorth-mainnet1-1",
+      "collected": 57845,
+      "missed": 22,
+      "reliability": 99.96
+    },
+    {
+      "name": "sekoyalabs-mainnet-1",
+      "collected": 57623,
+      "missed": 13,
+      "reliability": 99.98
+    },
+    {
+      "name": "Quantstamp-validator-1",
+      "collected": 57505,
+      "missed": 9,
+      "reliability": 99.98
+    },
+    {
+      "name": "fivenorth-mainnet-2",
+      "collected": 57340,
+      "missed": 374,
+      "reliability": 99.35
+    }
+  ],
+  "summary": {
+    "total_bandwidth_gb": 4904.6,
+    "total_cc_spent_on_traffic": 2724956497.0,
+    "total_validators_with_bandwidth": 715,
+    "total_validators_in_latest": 865,
+    "months_covered": 22,
+    "latest_month_gb": 1127.4,
+    "latest_month_active_buyers": 196
+  }
+}

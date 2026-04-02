@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canton Network — Time-Series Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background: #0f172a; color: #e2e8f0; padding: 24px 28px; }
+h1 { font-size: 1.5rem; font-weight: 700; color: #f8fafc; }
+.meta { color: #64748b; font-size: 0.8rem; margin-top: 4px; }
+header { margin-bottom: 28px; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.badge { background: #1e3a5f; border: 1px solid #2563eb; color: #60a5fa;
+          padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px 16px; }
+.kpi.b { border-left: 3px solid #3b82f6; } .kpi.g { border-left: 3px solid #22c55e; }
+.kpi.p { border-left: 3px solid #a855f7; } .kpi.o { border-left: 3px solid #f97316; }
+.kpi.t { border-left: 3px solid #14b8a6; } .kpi.r { border-left: 3px solid #f43f5e; }
+.kpi-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: .06em; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+.kpi-val { font-size: 1.75rem; font-weight: 700; color: #f1f5f9; line-height: 1; }
+.kpi-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 5px; }
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px 16px; }
+.card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; margin-bottom: 2px; }
+.card-note  { font-size: 0.68rem; color: #475569; margin-bottom: 14px; line-height: 1.4; }
+.c6 { grid-column: span 6; } .c4 { grid-column: span 4; }
+.c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+.section { grid-column: span 12; border-bottom: 1px solid #1e3a5f; padding-bottom: 6px; margin-top: 8px; }
+.section h2 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #3b82f6; }
+.section p  { font-size: 0.68rem; color: #475569; margin-top: 2px; }
+.note-box { background: #1e293b44; border: 1px solid #334155; border-radius: 8px; padding: 12px 14px;
+             font-size: 0.72rem; color: #64748b; line-height: 1.6; }
+.note-box b { color: #94a3b8; }
+@media(max-width:860px) { .c6,.c4,.c8 { grid-column: span 12; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Canton Network — Time-Series Dashboard</h1>
+    <div class="meta">QA (Test) Network · Snapshot: 2026-03-12 · Round 88,113 · All data from Scan API</div>
+  </div>
+  <span class="badge">⚠ QA Prototype — not production data</span>
+</header>
+
+<div class="kpi-row">
+  <div class="kpi b">
+    <div class="kpi-lbl">Total Validators</div>
+    <div class="kpi-val">631</div>
+    <div class="kpi-sub">397 active last 2 weeks</div>
+  </div>
+  <div class="kpi g">
+    <div class="kpi-lbl">CC in Circulation</div>
+    <div class="kpi-val">2.17B</div>
+    <div class="kpi-sub">Canton Coin tokens</div>
+  </div>
+  <div class="kpi p">
+    <div class="kpi-lbl">Amulet Price</div>
+    <div class="kpi-val">$0.0755</div>
+    <div class="kpi-sub">USD · current round</div>
+  </div>
+  <div class="kpi o">
+    <div class="kpi-lbl">CC Transfers</div>
+    <div class="kpi-val">5,503</div>
+    <div class="kpi-sub">Oct + Nov sample windows</div>
+  </div>
+  <div class="kpi t">
+    <div class="kpi-lbl">App Traffic Events</div>
+    <div class="kpi-val">276</div>
+    <div class="kpi-sub">BuyMemberTraffic purchases</div>
+  </div>
+  <div class="kpi r">
+    <div class="kpi-lbl">Issuance Rate</div>
+    <div class="kpi-val">18% / 62%</div>
+    <div class="kpi-sub">Validator / App reward split</div>
+  </div>
+</div>
+
+<div class="grid">
+
+<!-- ── SECTION 1: NETWORK GROWTH ────────────────────────────────────────── -->
+<div class="section">
+  <h2>Network Growth</h2>
+  <p>Validator count and ecosystem expansion — reconstructed from validator license data (firstRound field)</p>
+</div>
+
+<div class="card c6">
+  <div class="card-title">Cumulative Validator Count by Month</div>
+  <div class="card-note">How many validators exist on the network at the end of each month · Source: /v0/admin/validator/licenses · firstRound → date conversion (10 min/round)</div>
+  <canvas id="cumulativeValidators" height="220"></canvas>
+</div>
+
+<div class="card c6">
+  <div class="card-title">Active Validators by Month</div>
+  <div class="card-note">Validators whose firstRound ≤ end of month AND lastRound ≥ start of month · Proxy for "was this validator online this month?"</div>
+  <canvas id="activeValidators" height="220"></canvas>
+</div>
+
+<!-- ── SECTION 2: ECOSYSTEM DISTRIBUTION ───────────────────────────────── -->
+<div class="section">
+  <h2>Ecosystem Distribution — Validators per Super Validator (click legend to filter)</h2>
+  <p>Which SVs are sponsoring the most validators over time · Digital Asset and Global Synchronizer Foundation excluded for clarity</p>
+</div>
+
+<div class="card c12">
+  <div class="card-title">Cumulative Validators Onboarded per Super Validator</div>
+  <div class="card-note">Each line = one SV. Y-axis = total validators they've onboarded as of that month. Click any name in the legend to show/hide that line.</div>
+  <canvas id="svGrowth" height="180"></canvas>
+</div>
+
+<!-- ── SECTION 3: TRANSACTION ACTIVITY ─────────────────────────────────── -->
+<div class="section">
+  <h2>Transaction Activity</h2>
+  <p>CC transfer volume and top participants · Note: QA activity concentrated in Oct 2025 (bootstrap) and Nov 2025 (test batch)</p>
+</div>
+
+<div class="card c4">
+  <div class="card-title">CC Transfer Volume by Month</div>
+  <div class="card-note">AmuletRules_Transfer events in sampled windows · Data gap Dec 2025–Mar 2026 = no transfers in QA during those months</div>
+  <canvas id="transferVolume" height="240"></canvas>
+</div>
+
+<div class="card c4">
+  <div class="card-title">Top Transfer Senders</div>
+  <div class="card-note"><b>Sender</b> = the wallet that OWNS the tokens and initiates the transfer (WHO is paying) · transfer.sender field</div>
+  <canvas id="topSenders" height="240"></canvas>
+</div>
+
+<div class="card c4">
+  <div class="card-title">Top Transfer Providers (Facilitators)</div>
+  <div class="card-note"><b>Provider</b> = the validator whose node submitted the transaction to the network (WHO built the pipes) · transfer.provider field · In PROD: provider = the validator a user connects through</div>
+  <canvas id="topProviders" height="240"></canvas>
+</div>
+
+<!-- ── SECTION 4: APP ACTIVITY ──────────────────────────────────────────── -->
+<div class="section">
+  <h2>Application Activity</h2>
+  <p>BuyMemberTraffic = validators pre-purchasing sequencer bandwidth to process app transactions · More purchases = more real app usage through that validator</p>
+</div>
+
+<div class="card c5">
+  <div class="card-title">App Traffic Purchases by Month</div>
+  <div class="card-note">AmuletRules_BuyMemberTraffic events · When a validator runs an application, it must buy "traffic credits" from the Global Synchronizer (SV network) to submit transactions</div>
+  <canvas id="trafficVolume" height="240"></canvas>
+</div>
+
+<div class="card c7">
+  <div class="card-title">Top Validators by Traffic Purchases</div>
+  <div class="card-note">Higher count = validator is handling more application transactions · This is the best proxy for app usage visible in the public Scan API</div>
+  <canvas id="topTrafficBuyers" height="240"></canvas>
+</div>
+
+<!-- ── SECTION 5: NEW PARTICIPANTS ─────────────────────────────────────── -->
+<div class="section">
+  <h2>Network Participants (Wallet Addresses)</h2>
+  <p>Unique party IDs appearing in ledger events — sampled across 3 time windows · Each party = one wallet/identity on Canton</p>
+</div>
+
+<div class="card c5">
+  <div class="card-title">Unique Parties Seen per Scan Window</div>
+  <div class="card-note">Each window = 50 pages × 200 events starting from that date · Shows the pool of active participants at that point in time · Note: same parties may appear across windows</div>
+  <canvas id="partyGrowth" height="240"></canvas>
+</div>
+
+<div class="card c7">
+  <div class="card-title">How to Read This Data in PROD</div>
+  <div class="card-note" style="margin-bottom:0">
+    <p style="font-size:0.75rem;line-height:1.7;color:#94a3b8">
+      <b style="color:#cbd5e1">In PROD</b>, the same charts will show months of real data with continuous activity.<br><br>
+      <b style="color:#3b82f6">Validator growth</b> will show steady onboarding since Jun 2024 (PROD genesis).<br><br>
+      <b style="color:#22c55e">Transfer volume</b> will show real CC economic activity — who is moving tokens and when.<br><br>
+      <b style="color:#f97316">App traffic</b> will show which validators are running real applications — the higher the BuyMemberTraffic count, the more a validator is being used by end users.<br><br>
+      <b style="color:#a855f7">Party growth</b> will show new wallets joining each month — a direct proxy for user adoption.<br><br>
+      The data pipeline is already built. To run against PROD: set <code style="color:#fbbf24">SCAN_HOST</code> to the PROD scan URL and re-run the collection script.
+    </p>
+  </div>
+</div>
+
+</div><!-- end grid -->
+
+<script>
+const TC = '#94a3b8', GC = 'rgba(51,65,85,0.5)';
+const base = {
+  plugins: { legend: { labels: { color: TC, font:{size:11} } } },
+  scales: { x: { ticks:{color:TC,font:{size:10}}, grid:{color:GC} },
+             y: { ticks:{color:TC,font:{size:10}}, grid:{color:GC} } }
+};
+
+// 1. Cumulative validators
+new Chart('cumulativeValidators', {
+  type: 'line',
+  data: {
+    labels: ["2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03"],
+    datasets: [
+      { label: 'Total Validators', data: [299, 366, 404, 481, 575, 631],
+         borderColor:'#3b82f6', backgroundColor:'#3b82f620', fill:true, tension:0.3, pointRadius:5 },
+      { label: 'New This Month', data: [299, 67, 38, 77, 94, 56],
+         borderColor:'#22c55e', backgroundColor:'transparent', tension:0.3, pointRadius:5, borderDash:[4,3] }
+    ]
+  },
+  options: { ...base }
+});
+
+// 2. Active validators
+new Chart('activeValidators', {
+  type: 'bar',
+  data: {
+    labels: ["2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03"],
+    datasets: [
+      { label: 'Active', data: [226, 279, 266, 319, 373, 371],
+         backgroundColor: '#22c55e99', borderRadius: 4 },
+      { label: 'Inactive/Offline', data: [405, 352, 365, 312, 258, 260],
+         backgroundColor: '#f43f5e66', borderRadius: 4 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales,
+    x: { ...base.scales.x, stacked: true },
+    y: { ...base.scales.y, stacked: true, max: 651 } } }
+});
+
+// 3. SV growth (multi-line, click-to-filter)
+new Chart('svGrowth', {
+  type: 'line',
+  data: {
+    labels: ["2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03"],
+    datasets: [{
+      label: "MPC",
+      data: [35, 37, 37, 50, 53, 54],
+      borderColor: '#3b82f6', backgroundColor: '#3b82f622',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Five",
+      data: [12, 15, 17, 19, 22, 23],
+      borderColor: '#22c55e', backgroundColor: '#22c55e22',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Cumberland",
+      data: [7, 10, 10, 11, 12, 12],
+      borderColor: '#f97316', backgroundColor: '#f9731622',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Tradeweb",
+      data: [5, 7, 9, 9, 9, 9],
+      borderColor: '#a855f7', backgroundColor: '#a855f722',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "C7",
+      data: [7, 7, 7, 7, 8, 8],
+      borderColor: '#14b8a6', backgroundColor: '#14b8a622',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "SV",
+      data: [6, 6, 7, 7, 7, 7],
+      borderColor: '#f43f5e', backgroundColor: '#f43f5e22',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Liberty",
+      data: [5, 5, 5, 5, 5, 5],
+      borderColor: '#eab308', backgroundColor: '#eab30822',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Cumberland",
+      data: [4, 4, 4, 4, 4, 4],
+      borderColor: '#6366f1', backgroundColor: '#6366f122',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Proof",
+      data: [1, 1, 2, 2, 3, 3],
+      borderColor: '#ec4899', backgroundColor: '#ec489922',
+      fill: false, tension: 0.3, pointRadius: 3
+    },
+{
+      label: "Orb",
+      data: [3, 3, 3, 3, 3, 3],
+      borderColor: '#10b981', backgroundColor: '#10b98122',
+      fill: false, tension: 0.3, pointRadius: 3
+    }]
+  },
+  options: { ...base, plugins: { ...base.plugins,
+    legend: { ...base.plugins.legend, position: 'right',
+      labels: { color: TC, font:{size:10}, boxWidth: 14 } } } }
+});
+
+// 4. Transfer volume
+new Chart('transferVolume', {
+  type: 'bar',
+  data: {
+    labels: ["2025-10", "2025-11"],
+    datasets: [{ label: 'CC Transfers', data: [2255, 3248],
+      backgroundColor: '#f97316cc', borderRadius: 5 }]
+  },
+  options: { ...base, plugins: { legend: { display: false } } }
+});
+
+// 5. Top senders
+new Chart('topSenders', {
+  type: 'bar',
+  data: {
+    labels: ["Five-North-1", "digitalasset-validator1-1", "digitalasset-splitwell-1", "Digital-Asset-2", "Global-Synchronizer-Foundation", "Tradeweb-Markets-1", "C7-Technology-Services-Limited", "C7-validator-1", "GSF-validator-1", "GSF-validator-2", "DFNS-validator-1", "dteamtech-validator-1"],
+    datasets: [{ label: 'Transfers Sent', data: [39, 39, 39, 39, 39, 39, 39, 38, 38, 37, 37, 37],
+      backgroundColor: '#3b82f6cc', borderRadius: 4 }]
+  },
+  options: { ...base, indexAxis:'y', plugins: { legend: { display: false } },
+    scales: { x: { ...base.scales.x }, y: { ...base.scales.y, ticks: { font:{size:9}, color:TC } } } }
+});
+
+// 6. Top providers
+new Chart('topProviders', {
+  type: 'bar',
+  data: {
+    labels: ["Five-North-1", "digitalasset-validator1-1", "digitalasset-splitwell-1", "Digital-Asset-2", "Global-Synchronizer-Foundation", "Tradeweb-Markets-1", "C7-Technology-Services-Limited", "C7-validator-1", "GSF-validator-1", "GSF-validator-2", "DFNS-validator-1", "dteamtech-validator-1"],
+    datasets: [{ label: 'Transfers Facilitated', data: [39, 39, 39, 39, 39, 39, 39, 38, 38, 37, 37, 37],
+      backgroundColor: '#22c55ecc', borderRadius: 4 }]
+  },
+  options: { ...base, indexAxis:'y', plugins: { legend: { display: false } },
+    scales: { x: { ...base.scales.x }, y: { ...base.scales.y, ticks: { font:{size:9}, color:TC } } } }
+});
+
+// 7. Traffic volume by month
+new Chart('trafficVolume', {
+  type: 'bar',
+  data: {
+    labels: ["2025-11"],
+    datasets: [{ label: 'Traffic Purchases', data: [276],
+      backgroundColor: '#a855f7cc', borderRadius: 5 }]
+  },
+  options: { ...base, plugins: { legend: { display: false } } }
+});
+
+// 8. Top traffic buyers
+new Chart('topTrafficBuyers', {
+  type: 'bar',
+  data: {
+    labels: ["thetie-validator-0", "digitalasset-splitwell-1", "digitalasset-validator1-1", "send-test-cantonwallet-1", "c7labsuk-validator-1", "C7-validator-2", "TextureCapital-validator-1", "socgen-validator-2", "scifecap-validator-1", "C7-validator-3", "peertrust-validator-1", "socgen-validator-1"],
+    datasets: [{ label: 'Traffic Purchases', data: [4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+      backgroundColor: '#14b8a6cc', borderRadius: 4 }]
+  },
+  options: { ...base, indexAxis:'y', plugins: { legend: { display: false } },
+    scales: { x: { ...base.scales.x }, y: { ...base.scales.y, ticks: { font:{size:9}, color:TC } } } }
+});
+
+// 9. Party growth windows
+new Chart('partyGrowth', {
+  type: 'bar',
+  data: {
+    labels: ["Oct 2025", "Nov 2025", "Mar 2026"],
+    datasets: [{ label: 'Unique Parties (Wallet Addresses)', data: [63, 201, 201],
+      backgroundColor: ['#3b82f6cc','#f97316cc','#22c55ecc'], borderRadius: 5 }]
+  },
+  options: { ...base, plugins: { legend: { display: false } } }
+});
+</script>
+</body>
+</html>
